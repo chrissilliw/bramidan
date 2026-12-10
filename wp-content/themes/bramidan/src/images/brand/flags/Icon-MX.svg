@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Round Mexican flag in the style of the client's flag icons (src/images/Bramidan Icons), which has none.
+     The coat of arms is simplified to an eagle-brown disc with a green wreath. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="17.5mm" height="17.5mm" viewBox="0 0 49.61 49.61">
+  <defs><clipPath id="mx-c"><circle cx="24.8" cy="24.8" r="24.8"/></clipPath></defs>
+  <g clip-path="url(#mx-c)">
+    <rect width="16.54" height="49.61" fill="#2e8a4e"/>
+    <rect x="16.54" width="16.54" height="49.61" fill="#fafafa"/>
+    <rect x="33.07" width="16.54" height="49.61" fill="#e94d5c"/>
+  </g>
+  <path d="M18.6 27.2c1.2 4.1 4.3 6.2 6.2 6.2s5-2.1 6.2-6.2" fill="none" stroke="#2e8a4e" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="24.8" cy="24" rx="4.2" ry="4.8" fill="#8a5a2b"/>
+  <path d="M22.6 21.8c1.4-1.6 3.2-1.6 4.6 0" fill="none" stroke="#c99a3c" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

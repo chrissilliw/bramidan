@@ -69,10 +69,11 @@ $specs = [
                     // Desktop: no rule under the last row of each column. Mobile: only under the very last row.
                     $last_in_column = $r === count($column) - 1;
                     $last_overall = $last_in_column && $c === count($specs) - 1;
+                    // Mobile: label above the value, both left-aligned; from md side by side
                     ?>
-                    <div class="flex justify-between gap-4 py-3 lg:py-3.5 bd-body-text <?php echo $last_overall ? '' : ($last_in_column ? 'border-b border-border lg:border-b-0' : 'border-b border-border'); ?>">
+                    <div class="flex flex-col gap-1 md:flex-row md:justify-between md:gap-4 py-3 lg:py-3.5 bd-body-text <?php echo $last_overall ? '' : ($last_in_column ? 'border-b border-border lg:border-b-0' : 'border-b border-border'); ?>">
                         <dt class="text-ink-muted"><?php echo esc_html($row[0]); ?></dt>
-                        <dd class="m-0 font-bold text-right"><?php echo esc_html($row[1]); ?></dd>
+                        <dd class="m-0 font-bold md:text-right"><?php echo esc_html($row[1]); ?></dd>
                     </div>
                 <?php endforeach; ?>
             </dl>

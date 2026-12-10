@@ -39,3 +39,25 @@ add_action('template_redirect', function () {
     readfile($file);
     exit;
 }, 0);
+
+// Design panel option for the Light Refresh top bar: the location dropdown (Group · GLOBAL) in two designs.
+// Only the Light Refresh page has this dropdown (data-bd-section="top-location"); the panel shows the
+// option only while Light Refresh is chosen (src/styles/custom-components.css).
+add_action('template_redirect', function () {
+    if (!function_exists('bd_panel_section') || !is_front_page()) {
+        return;
+    }
+    bd_panel_section('top-location', __('Location dropdown (Group · GLOBAL)', 'pigment'), [
+        [
+            'key' => 'design',
+            'label' => __('Design', 'pigment'),
+            'default' => 'flags',
+            'choices' => [
+                'flags' => __('Flags with country codes', 'pigment'),
+                'grouped' => __('Grouped by region, with languages', 'pigment'),
+            ],
+            'mode' => 'variant',
+            'target' => '[data-variant]',
+        ],
+    ]);
+});

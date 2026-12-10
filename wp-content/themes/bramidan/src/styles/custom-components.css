@@ -226,8 +226,12 @@ body[data-bd-design="new-original"] .bd-panel-toggle,
 body[data-bd-design="new-original"] .bd-panel {
   z-index: 10002;
 }
-body[data-bd-design="new-original"] [data-panel-section]:not([data-panel-section="home-hero"]):not([data-panel-section="mobile-menu"]):not([data-panel-section="language"]),
-body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data-panel-option="home-hero__images"]):not([data-panel-option="home-hero__squares"]) {
+/* Only Light Refresh has the location dropdown */
+body:not([data-bd-design="new-original"]) [data-panel-section="top-location"] {
+  display: none;
+}
+body[data-bd-design="new-original"] [data-panel-section]:not([data-panel-section="home-hero"]):not([data-panel-section="mobile-menu"]):not([data-panel-section="language"]):not([data-panel-section="top-location"]),
+body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data-panel-option="home-hero__images"]):not([data-panel-option="home-hero__squares"]):not([data-panel-option="home-hero__ctas"]):not([data-panel-option="home-hero__button_1"]):not([data-panel-option="home-hero__button_2"]) {
   display: none;
 }
 

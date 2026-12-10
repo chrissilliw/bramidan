@@ -97,7 +97,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                     </ul>
 
                     <a href="#product-noise" class="absolute left-3.5 top-3.5 rounded-sm bg-anthracite px-2.5 py-[7px] text-xs font-bold leading-none text-white no-underline hover:underline"><?php esc_html_e('Only 60–65 dB', 'pigment'); ?></a>
-                    <p class="absolute right-3.5 top-3.5 m-0 rounded-full bg-white/90 px-2.5 py-1.5 text-[13px] font-bold leading-none lg:hidden" aria-hidden="true">
+                    <p class="absolute right-3.5 top-3.5 m-0 rounded-full bg-white/90 px-2.5 py-1.5 text-[13px] font-bold leading-none" aria-hidden="true">
                         <span class="js-gallery-index">1</span> / <?php echo count($gallery); ?>
                     </p>
 

@@ -19,6 +19,10 @@ return [
     'Never worry about waste again' => 'Nigdy więcej zmartwień z odpadami',
     'Open menu' => 'Otwórz menu',
     'Back to menu' => 'Powrót do menu',
+    'Choose your location' => 'Wybierz swoją lokalizację',
+    'International · English' => 'Międzynarodowa · angielski',
+    'Europe' => 'Europa',
+    'Americas' => 'Ameryka',
 
     // Intro: one paragraph here, two strings in the theme
     'For over 50 years, we’ve helped businesses cut their waste volume by up to 90%—while also lowering transport costs and CO₂e emissions. We’ll help you choose the solution that best fits your waste management needs. Explore our range of compacting solutions below.' => 'Od ponad 50 lat pomagamy firmom zmniejszyć objętość odpadów nawet o 90% – jednocześnie obniżając koszty transportu i emisje CO₂e. Pomożemy Ci wybrać odpowiednie rozwiązanie dla Twoich wyzwań związanych z odpadami. Odkryj naszą ofertę rozwiązań do zagęszczania poniżej.', // bramidan.pl
