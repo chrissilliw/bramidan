@@ -42,6 +42,8 @@ $config = [];
                         'show' => array_map('strval', $opt['show'] ?? []),
                         'classes' => $opt['classes'] ?? [],
                         'depends' => $opt['depends'] ?? null,
+                        'cookie' => $opt['cookie'] ?? '',
+                        'reset' => isset($opt['reset']) ? (string) $opt['reset'] : null,
                     ];
                 ?>
                     <fieldset data-panel-option="<?php echo esc_attr($name); ?>">

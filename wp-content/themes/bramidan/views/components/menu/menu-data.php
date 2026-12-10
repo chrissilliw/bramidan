@@ -9,6 +9,12 @@
  * and the image card shown on the right of the desktop panel.
  */
 
+// Language preview (Design panel → Language): Polish menus, same structure.
+// $bd_menu_english is set by bd_light_refresh_pl_map() to read the English menus.
+if (empty($bd_menu_english) && function_exists('bd_preview_lang') && bd_preview_lang() === 'pl') {
+    return require __DIR__ . '/menu-data-pl.php';
+}
+
 return [
     'products' => [
         'label' => 'Products',

@@ -13,12 +13,32 @@ if (panel && toggle && configEl) {
     Object.entries(options).forEach(([key, opt]) => (defaults[`${section}__${key}`] = opt.default));
   });
 
+  // "reload" options (e.g. the language preview) are rendered on the server: their value is kept in a cookie,
+  // and the server's current value comes in as the default, so it always wins over localStorage.
+  const reloadOptions = {};
+  Object.entries(config).forEach(([section, options]) => {
+    Object.entries(options).forEach(([key, opt]) => {
+      if (opt.mode === 'reload') reloadOptions[`${section}__${key}`] = opt;
+    });
+  });
+  const setCookieAndReload = (opt, value) => {
+    document.cookie = `${opt.cookie}=${encodeURIComponent(value)}; path=/; max-age=31536000; SameSite=Lax`;
+    // Drop a ?bd-lang= style override so the cookie decides after the reload
+    const url = new URL(window.location.href);
+    url.searchParams.delete('bd-lang');
+    window.location.replace(url.toString());
+  };
+
   const load = () => {
+    let saved = {};
     try {
-      return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     } catch (e) {
-      return { ...defaults };
+      saved = {};
     }
+    const state = { ...defaults, ...saved };
+    Object.entries(reloadOptions).forEach(([name, opt]) => (state[name] = opt.default));
+    return state;
   };
   const save = (state) => {
     try {
@@ -42,6 +62,8 @@ if (panel && toggle && configEl) {
       const shown = known ? value : opt.default;
       targets.forEach((el) => (el.hidden = el.dataset.variant !== shown));
       sectionEl.setAttribute(`data-opt-${key}`, shown);
+    } else if (opt.mode === 'reload') {
+      // Rendered on the server; nothing to apply here
     } else if (opt.mode === 'class') {
       const all = Object.values(opt.classes).join(' ').split(/\s+/).filter(Boolean);
       const chosen = (opt.classes[value] || '').split(/\s+/).filter(Boolean);
@@ -112,6 +134,10 @@ if (panel && toggle && configEl) {
 
   panel.addEventListener('change', (e) => {
     if (e.target.name && e.target.name in defaults) {
+      if (reloadOptions[e.target.name]) {
+        setCookieAndReload(reloadOptions[e.target.name], e.target.value);
+        return;
+      }
       state = { ...state, [e.target.name]: e.target.value };
       save(state);
       apply(state);
@@ -122,6 +148,9 @@ if (panel && toggle && configEl) {
     state = { ...defaults };
     save(state);
     apply(state);
+    // Reset a server-rendered option (e.g. back to English) with a reload
+    const changed = Object.entries(reloadOptions).find(([, opt]) => opt.reset !== null && opt.default !== opt.reset);
+    if (changed) setCookieAndReload(changed[1], changed[1].reset);
   });
 
   toggle.addEventListener('click', () => {

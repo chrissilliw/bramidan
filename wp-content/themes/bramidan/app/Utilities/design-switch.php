@@ -31,6 +31,11 @@ add_action('template_redirect', function () {
     }
 
     status_header(200);
+    // Language preview (Design panel → Language): Light Refresh in Polish
+    if ($_GET['bd-original'] === 'new' && function_exists('bd_preview_lang') && bd_preview_lang() === 'pl') {
+        echo bd_light_refresh_translate(file_get_contents($file)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- our own static page; swapped text is escaped
+        exit;
+    }
     readfile($file);
     exit;
 }, 0);
