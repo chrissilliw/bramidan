@@ -117,7 +117,7 @@ img#wpstats{display:none}
   .bdx-hero__squares span:last-child { top:78px; left:78px; width:34px; height:34px; }
   .bdx-hero p.bdx-hero__eyebrow { position:relative; margin:0 !important; font:700 14px/1.4 "Epilogue",system-ui,sans-serif !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:var(--bdx-accent-text) !important; }
   /* !important + extra specificity: the client's CSS sets h1 { font: var(--h1-font) } with higher weight */
-  .bdx-hero h1.bdx-hero__title { position:relative; margin:0 !important; font:italic 800 60px/1.08 "Epilogue",system-ui,sans-serif !important;
+  .bdx-hero h1.bdx-hero__title { position:relative; margin:0 !important; font:italic 800 48px/1.05 "Epilogue",system-ui,sans-serif !important;
                                  letter-spacing:0 !important; text-transform:uppercase !important; white-space:nowrap; color:var(--bdx-ink) !important; }
   .bdx-hero p.bdx-hero__lead { position:relative; margin:0 !important; max-width:560px; font:400 20px/1.5 "Epilogue",system-ui,sans-serif !important; color:var(--bdx-ink-muted) !important; }
   .bdx-hero__ctas { position:relative; display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
@@ -131,26 +131,30 @@ img#wpstats{display:none}
   @media (max-width: 1023px) { .bdx-hero__quad { width:100%; flex:none; } }
   @media (max-width: 767px) { .bdx-hero__quad { gap:12px; } }
   .bdx-hero__image { display:block; flex:0 1 592px; width:592px; height:558px; min-width:0; object-fit:cover; object-position:62% 50%; border-radius:8px; }
-  @media (max-width: 1279px) { .bdx-hero h1.bdx-hero__title { font-size:48px !important; white-space:normal; } .bdx-hero__squares { left:auto; right:0; } }
+  @media (max-width: 1279px) { .bdx-hero h1.bdx-hero__title { white-space:normal; } .bdx-hero__squares { left:auto; right:0; } }
   @media (max-width: 1023px) {
     .bdx-hero__inner { flex-direction:column; align-items:stretch; padding:56px var(--bdx-gutter); gap:48px; }
     .bdx-hero__text { max-width:none; }
     .bdx-hero__image { width:100%; height:auto; aspect-ratio:4/3; flex:none; }
   }
-  @media (max-width: 767px) { .bdx-hero h1.bdx-hero__title { font-size:40px !important; } .bdx-hero__squares { display:none; } }
+  @media (max-width: 1023px) { .bdx-hero h1.bdx-hero__title { font-size:32px !important; } }
+  @media (max-width: 767px) { .bdx-hero__squares { display:none; } }
 
   /* Link texts: every "Read more" replaced with a specific text, as in the Experimental design.
      Heading outline (fixed for SEO): one H1 (hero) > H2 per section > H3 for cards and sub-headings.
      "Find the Right Waste Solution for Your Business" changed from H2 to H3 (sub-heading of "We're Globally Recognized…").
-     Headings (design system: Epilogue; H1 extra bold italic uppercase, H2 36px bold, H3 22px bold) */
+     Headings: same scale as the product page (theme .bd-h1–.bd-h4, .bd-card-title), desktop/below 1024px:
+     H1 48/32, H2 32/26, H3 22/19, card titles (H3 in a card) 18/16 */
   .entry-content h1, .entry-content h2, .entry-content h3 { font-family:"Epilogue",system-ui,sans-serif !important; }
-  .entry-content h1:not(.bdx-hero__title) { font-family:"Epilogue",system-ui,sans-serif !important; font-size:60px !important; line-height:1.06 !important; font-weight:800 !important; font-style:italic !important; text-transform:uppercase !important; margin:0 0 24px !important; }
-  .entry-content h2 { font-size:36px !important; line-height:1.1 !important; font-weight:700 !important; letter-spacing:-.01em !important; margin:0 0 16px !important; }
-  .entry-content h3 { font-size:22px !important; line-height:1.2 !important; font-weight:700 !important; letter-spacing:0 !important; margin:0 0 10px !important; }
-  @media (max-width: 767px) {
-    .entry-content h1:not(.bdx-hero__title) { font-size:40px !important; }
-    .entry-content h2 { font-size:28px !important; }
-    .entry-content h3 { font-size:20px !important; }
+  .entry-content h1:not(.bdx-hero__title) { font-family:"Epilogue",system-ui,sans-serif !important; font-size:48px !important; line-height:1.05 !important; font-weight:800 !important; font-style:italic !important; text-transform:uppercase !important; margin:0 0 24px !important; }
+  .entry-content h2 { font-size:32px !important; line-height:1.15 !important; font-weight:700 !important; letter-spacing:-.01em !important; margin:0 0 16px !important; }
+  .entry-content h3 { font-size:22px !important; line-height:1.25 !important; font-weight:700 !important; letter-spacing:0 !important; margin:0 0 10px !important; }
+  .entry-content .sp-repeater-item h3 { font-size:18px !important; line-height:1.3 !important; }
+  @media (max-width: 1023px) {
+    .entry-content h1:not(.bdx-hero__title) { font-size:32px !important; }
+    .entry-content h2 { font-size:26px !important; }
+    .entry-content h3 { font-size:19px !important; }
+    .entry-content .sp-repeater-item h3 { font-size:16px !important; }
   }
 
   /* Spacing (design system: sections 88px apart, 1440px max width with 64/40/20px gutters,
