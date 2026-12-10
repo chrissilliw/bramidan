@@ -1,0 +1,42 @@
+img,
+picture {
+  @apply max-w-full;
+}
+
+/* selection  */
+::selection {
+  @apply bg-yellow text-anthracite;
+}
+
+/* alignlet, alignright, aligncenter, alignnone  */
+div.alignleft,
+figure.alignleft,
+img.alignleft {
+  @apply max-w-[50%] md:float-left mr-10;
+}
+div.alignright,
+figure.alignright,
+img.alignright {
+  @apply max-w-[50%] md:float-right ml-10;
+}
+
+div.aligncenter,
+figure.aligncenter,
+img.aligncenter {
+  @apply mx-auto block;
+}
+.wp-caption img {
+  @apply mb-4;
+}
+
+.wp-caption-text {
+  @apply text-base text-inherit;
+}
+
+.custom-svg-icon-wrapper svg {
+  @apply w-full h-auto;
+}
+
+.prose figure {
+  @apply !w-auto;
+}

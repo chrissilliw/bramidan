@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+@plugin '@tailwindcss/typography';
+
+@import './styles/custom-base.css' layer(base);
+@import './styles/custom-components.css' layer(components);
+@import './styles/custom-utilities.css' layer(utilities);
+
+.wp-admin .editor-styles-wrapper textarea {
+  @apply border border-[#8C8F91] p-4;
+}

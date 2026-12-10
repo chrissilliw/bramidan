@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="17.85mm" height="15.09mm" viewBox="0 0 50.61 42.78">
+  <g>
+    <g>
+      <line x1="34.7" y1="21.39" x2="15.83" y2="21.39" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+      <path d="M9.79,17.75l-5.47,3.16c-.37.21-.37.74,0,.95l5.47,3.16c.37.21.83-.05.83-.48v-6.32c0-.42-.46-.69-.83-.48Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+      <path d="M40.82,25.02l5.47-3.16c.37-.21.37-.74,0-.95l-5.47-3.16c-.37-.21-.83.05-.83.48v6.32c0,.42.46.69.83.48Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    </g>
+    <g>
+      <line x1="25.3" y1="26.79" x2="25.3" y2="15.91" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+      <path d="M28.94,9.87l-3.16-5.47c-.21-.37-.74-.37-.95,0l-3.16,5.47c-.21.37.05.83.48.83h6.32c.42,0,.69-.46.48-.83Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+      <path d="M21.67,32.9l3.16,5.47c.21.37.74.37.95,0l3.16-5.47c.21-.37-.05-.83-.48-.83h-6.32c-.42,0-.69.46-.48.83Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    </g>
+  </g>
+  <g>
+    <polyline points="50.11 27.28 50.11 42.28 35.11 42.28" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <polyline points="15.5 42.28 .5 42.28 .5 27.28" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <polyline points=".5 15.5 .5 .5 15.5 .5" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <polyline points="35.11 .5 50.11 .5 50.11 15.5" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  </g>
+</svg>

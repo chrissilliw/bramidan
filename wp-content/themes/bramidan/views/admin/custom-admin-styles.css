@@ -1,0 +1,352 @@
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background-color: #2c2c2c;
+}
+
+#wpadminbar,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu,
+.no-js li.wp-has-current-submenu:hover .wp-submenu,
+#adminmenu .wp-submenu,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head,
+#adminmenu .wp-menu-arrow,
+#adminmenu .wp-menu-arrow div,
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+.folded #adminmenu li.current.menu-top,
+.folded #adminmenu li.wp-has-current-submenu,
+.folded #adminmenu a.wp-has-current-submenu:focus + .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu {
+  background-color: #3d3d3d;
+}
+
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus,
+#adminmenu .wp-submenu a:focus,
+#adminmenu .wp-submenu a:hover,
+#adminmenu a:hover,
+#adminmenu li.menu-top > a:focus {
+  background-color: #2c2c2c;
+  color: #fff;
+}
+
+#adminmenu li a:focus div.wp-menu-image:before,
+#adminmenu li.opensub div.wp-menu-image:before,
+#adminmenu li:hover div.wp-menu-image:before,
+#adminmenu .wp-has-current-submenu ul > li > a,
+.folded #adminmenu li.menu-top .wp-submenu > li > a,
+#adminmenu .wp-submenu a {
+  color: #fff;
+}
+
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover:after {
+  border-right-color: #fff;
+}
+
+#collapse-button,
+#collapse-button:hover,
+#collapse-button:hover {
+  color: #e78282;
+  margin-top: 40px;
+}
+
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+#wpadminbar .menupop .ab-sub-wrapper,
+#wpadminbar .shortlink-input,
+#wpadminbar:not(.mobile) > #wp-toolbar a:focus span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar li:hover span.ab-label,
+#wpadminbar > #wp-toolbar li.hover span.ab-label,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a,
+#wpadminbar .quicklinks .menupop ul li a:focus,
+#wpadminbar .quicklinks .menupop ul li a:focus strong,
+#wpadminbar .quicklinks .menupop ul li a:hover,
+#wpadminbar .quicklinks .menupop ul li a:hover strong,
+#wpadminbar .quicklinks .menupop.hover ul li a:focus,
+#wpadminbar .quicklinks .menupop.hover ul li a:hover,
+#wpadminbar .quicklinks .menupop.hover ul li div[tabindex]:focus,
+#wpadminbar .quicklinks .menupop.hover ul li div[tabindex]:hover,
+#wpadminbar li #adminbarsearch.adminbar-focused:before,
+#wpadminbar li .ab-item:focus .ab-icon:before,
+#wpadminbar li .ab-item:focus:before,
+#wpadminbar li a:focus .ab-icon:before,
+#wpadminbar li.hover .ab-icon:before,
+#wpadminbar li.hover .ab-item:before,
+#wpadminbar li:hover #adminbarsearch:before,
+#wpadminbar li:hover .ab-icon:before,
+#wpadminbar li:hover .ab-item:before,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:focus,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover {
+  background-color: #1f1f1f;
+  color: #fff !important;
+}
+
+#dashboard-widgets-wrap .empty-container {
+  display: none !important;
+}
+
+#wpbody-content .wrap > h1 {
+  font-size: 28px;
+  padding: 30px 0 20px;
+}
+
+#wpcontent,
+#wpfooter {
+  padding-left: 30px;
+}
+
+.metabox-holder .postbox-container .empty-container {
+  border: none;
+}
+
+.metabox-holder .postbox-container .empty-container::after {
+  display: none;
+}
+
+.acf-fc-layout-handle {
+  background-color: #2c2c2c;
+  color: #fff !important;
+}
+
+.wp-core-ui .button-primary,
+.wp-core-ui .button-primary:hover {
+  background: #e78282;
+  border: 0;
+  box-shadow: none;
+  -webkit-box-shadow: none;
+  text-shadow: none;
+}
+
+.login #login_error,
+.login .message {
+  border-left: 4px solid #e78282;
+}
+
+#login {
+  width: 90%;
+  max-width: 500px;
+}
+
+.acf-button {
+  color: #fff !important;
+  background: #e78282 !important;
+}
+
+.manage-column.column-cb.check-column.hidden,
+.manage-column.column-name.hidden,
+.name.column-name.hidden {
+  display: table-cell;
+}
+
+#article_number {
+  width: 80px;
+}
+
+#postexcerpt2 {
+  margin-top: 40px;
+}
+
+.acf-fr .button {
+  color: #fff !important;
+}
+
+#welcome-panel {
+  background: white;
+  padding: 40px 25px;
+  width: auto;
+  min-width: 255px;
+  border: 1px solid #c3c4c7;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 4%);
+}
+
+@media (min-width: 800px) {
+  #welcome-panel {
+    width: 49.5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  #welcome-panel {
+    width: 25%;
+  }
+}
+
+#welcome-panel:before,
+#welcome-panel:after {
+  display: none;
+}
+
+/* ACF */
+.acf-fc-layout-handle,
+.acf-accordion-title {
+  color: #fff !important;
+  background: #3d3d3d !important;
+}
+.acf-flexible-content .layout .acf-fc-layout-controls .acf-icon {
+  background: #fff;
+  opacity: 0.75;
+}
+.acf-field-group > .acf-label,
+.acf-field-repeater > .acf-label {
+  background: #d6d6d6 !important;
+  padding: 0.15rem 0.5rem;
+}
+
+.postbox-header {
+  background: #3d3d3d;
+}
+
+.acf-admin-page #poststuff .postbox-header h2,
+.acf-admin-page #poststuff .postbox-header h3 {
+  color: #eeeeee !important;
+}
+
+.postbox-header h2 {
+  color: #fff;
+}
+
+/* Maintenance page under Tools */
+.pigment-maintenance-card {
+  max-width: 560px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+}
+
+.pigment-maintenance-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pigment-maintenance-card .title {
+  margin: 0;
+}
+
+.pigment-maintenance-card__status {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pigment-maintenance-card__status.is-active {
+  background: #fcf0f1;
+  color: #b32d2e;
+}
+
+.pigment-maintenance-card__status.is-off {
+  background: #edfaef;
+  color: #007017;
+}
+
+.pigment-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  cursor: pointer;
+}
+
+.pigment-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pigment-switch__track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #c3c4c7;
+  transition: background-color 0.2s;
+}
+
+.pigment-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.pigment-switch__input:checked + .pigment-switch__track {
+  background: #28a745;
+}
+
+.pigment-switch__input:checked + .pigment-switch__track::after {
+  transform: translateX(18px);
+}
+
+.pigment-switch__input:focus-visible + .pigment-switch__track {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+
+.pigment-switch__label {
+  font-weight: 600;
+}
+
+.pigment-maintenance-card .submit {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pigment-maintenance-card--editors {
+  max-width: 960px;
+}
+
+.pigment-maintenance-table {
+  margin-top: 1rem;
+}
+
+.pigment-maintenance-table form {
+  margin: 0;
+}
+
+.pigment-maintenance-user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pigment-maintenance-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.pigment-maintenance-check.is-added {
+  border: 0;
+}
+
+.pigment-maintenance-check__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: #28a745;
+}
+
+.pigment-maintenance-user img {
+  width: 32px;
+  height: 32px;
+  border-radius: 32px;
+}

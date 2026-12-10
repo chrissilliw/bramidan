@@ -1,0 +1,199 @@
+{
+  "key": "group_66f278c068c8e",
+  "title": "Components",
+  "fields": [
+    {
+      "key": "field_66f278c06c07a",
+      "label": "Buttons",
+      "name": "buttons",
+      "aria-label": "",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "pagination": 0,
+      "min": 0,
+      "max": 0,
+      "collapsed": "",
+      "button_label": "Add Link",
+      "rows_per_page": 20,
+      "sub_fields": [
+        {
+          "key": "field_66f278c073b49",
+          "label": "Link",
+          "name": "link",
+          "aria-label": "",
+          "type": "link",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "return_format": "array",
+          "allow_in_bindings": 1,
+          "parent_repeater": "field_66f278c06c07a"
+        },
+        {
+          "key": "field_66f279526b60c",
+          "label": "Button style",
+          "name": "button_style",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "primary": "Primary (yellow)",
+            "secondary": "Secondary (outline)",
+            "tertiary": "Tertiary (text link)"
+          },
+          "default_value": "primary",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "allow_in_bindings": 1,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": "",
+          "parent_repeater": "field_66f278c06c07a"
+        }
+      ]
+    },
+    {
+      "key": "field_66f27bbda2648",
+      "label": "Block settings",
+      "name": "block_settings",
+      "aria-label": "",
+      "type": "group",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_66f278c06c043",
+          "label": "Block ID",
+          "name": "block_id",
+          "aria-label": "",
+          "type": "text",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "default_value": "",
+          "maxlength": "",
+          "allow_in_bindings": 1,
+          "placeholder": "",
+          "prepend": "",
+          "append": ""
+        },
+        {
+          "key": "field_66f27c2ca264a",
+          "label": "Background color",
+          "name": "background_color",
+          "aria-label": "",
+          "type": "select",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "50",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "white": "White",
+            "surface": "Beige (dark-white)",
+            "yellow": "Light yellow",
+            "dark": "Dark (anthracite)"
+          },
+          "default_value": "white",
+          "return_format": "value",
+          "multiple": 0,
+          "allow_null": 0,
+          "allow_in_bindings": 0,
+          "ui": 0,
+          "ajax": 0,
+          "placeholder": ""
+        },
+        {
+          "key": "field_66f27b0fa2647",
+          "label": "Padding",
+          "name": "padding",
+          "aria-label": "",
+          "type": "radio",
+          "instructions": "",
+          "required": 0,
+          "conditional_logic": 0,
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "choices": {
+            "none": "None",
+            "both": "Both",
+            "top": "Top",
+            "bottom": "Bottom"
+          },
+          "default_value": "both",
+          "return_format": "value",
+          "allow_null": 0,
+          "other_choice": 0,
+          "allow_in_bindings": 0,
+          "layout": "horizontal",
+          "save_other_choice": 0
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "post"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content",
+    "discussion",
+    "comments",
+    "author",
+    "format",
+    "send-trackbacks"
+  ],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1784111683
+}

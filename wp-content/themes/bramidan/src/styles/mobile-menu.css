@@ -1,0 +1,224 @@
+/*
+ * Mobile menu (below 1024px): views/components/menu/mobile-menu.php
+ * Figma: "Bramidan – mega menu concept (prototype)", section Mobile - Mega menu (217:3848).
+ */
+.bdmm {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #22303d;
+  font-family: 'Epilogue', system-ui, sans-serif;
+}
+.bdmm[hidden] {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .bdmm {
+    display: none;
+  }
+}
+
+/* Top bar: logo, (cart on the US site), GLOBAL, close */
+.bdmm-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 10px 0 20px;
+  border-bottom: 1px solid #dedede;
+}
+.bdmm-top__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bdmm-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding-top: 0.15em;
+}
+.bdmm-site img {
+  margin-top: -0.15em;
+}
+.bdmm-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #22303d;
+  cursor: pointer;
+}
+.bdmm-icon:focus-visible,
+.bdmm-row:focus-visible,
+.bdmm-link:focus-visible,
+.bdmm-small a:focus-visible {
+  outline: 2px solid #28313c;
+  outline-offset: -2px;
+}
+
+/* Scrolling content between the top bar and the sticky button */
+.bdmm-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bdmm-view[hidden] {
+  display: none;
+}
+.bdmm :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Search */
+.bdmm-search {
+  margin: 0;
+  padding: 16px 20px 8px;
+}
+.bdmm-search__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  color: #4f5358;
+}
+.bdmm-search__field:focus-within {
+  border-color: #28313c;
+  box-shadow: 0 0 0 1px #28313c;
+}
+.bdmm-search__field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 2px 0 0;
+  border: 0;
+  background: transparent;
+  font: 400 16px/1 'Epilogue', system-ui, sans-serif;
+  color: #22303d;
+  outline: none;
+  appearance: none;
+}
+.bdmm-search__field input::placeholder {
+  color: #4f5358;
+}
+
+/* Main items */
+.bdmm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  margin: 0;
+  padding: 0.15em 20px 0;
+  border: 0;
+  background: none;
+  font: 600 20px/1.2 'Epilogue', system-ui, sans-serif;
+  color: #22303d;
+  text-align: left;
+  cursor: pointer;
+}
+.bdmm-row svg {
+  flex: none;
+  margin-top: -0.15em;
+}
+.bdmm-small {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+.bdmm-small a {
+  font-size: 15px;
+  font-weight: 500;
+  color: #22303d;
+  text-decoration: none;
+}
+
+/* Second level: back bar, group labels, links */
+.bdmm-back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  padding: 0 10px;
+  background: #f2ede5;
+}
+.bdmm-back__title {
+  margin: 0;
+  padding-top: 0.15em;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+.bdmm-group {
+  margin: 0;
+  padding: 13px 20px 11px;
+  background: #fbf9f6;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #707479;
+}
+.bdmm-link {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.15em 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #22303d;
+  text-decoration: none;
+}
+.bdmm-link:hover {
+  text-decoration: underline;
+}
+.bdmm-link--more {
+  gap: 6px;
+  font-weight: 700;
+  color: #8a5200;
+}
+
+/* Sticky button */
+.bdmm-foot {
+  flex: none;
+  padding: 14px 20px 22px;
+  border-top: 1px solid #dedede;
+  background: #fff;
+}
+.bdmm-foot__btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Page behind the open menu does not scroll */
+.mobile-menu-active {
+  overflow: hidden;
+}

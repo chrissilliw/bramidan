@@ -1,0 +1,404 @@
+{
+    "key": "group_66ed63ce9c51d",
+    "title": "Flexible content layout",
+    "fields": [
+        {
+            "key": "field_66ed63ce22a38",
+            "label": "Flexible content layout",
+            "name": "fc_layout",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_87f2e26955530": {
+                    "key": "layout_87f2e26955530",
+                    "name": "hero_split_layout",
+                    "label": "Hero (split)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_e8555f54ef009",
+                            "label": "Hero (split)",
+                            "name": "hero_split",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_5a766b51f74d7"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_6dcaa8ebbe5f3": {
+                    "key": "layout_6dcaa8ebbe5f3",
+                    "name": "intro_layout",
+                    "label": "Intro (two columns and facts)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_b2f5fff1f8cf1",
+                            "label": "Intro (two columns and facts)",
+                            "name": "intro",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_e9b24680172c8"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_b99229a121c6b": {
+                    "key": "layout_b99229a121c6b",
+                    "name": "text_layout",
+                    "label": "Text",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_fd2b1d923c5b5",
+                            "label": "Text",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_ca17c864eae49"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_54c5ca14db5f4": {
+                    "key": "layout_54c5ca14db5f4",
+                    "name": "text_media_layout",
+                    "label": "Text + media",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_f374aa59e4c1b",
+                            "label": "Text + media",
+                            "name": "text_media",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_6d9d54bbaa235"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_fcdbccb4fcc4a": {
+                    "key": "layout_fcdbccb4fcc4a",
+                    "name": "cards_layout",
+                    "label": "Cards (grid / carousel)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_fdd8c4148d9ea",
+                            "label": "Cards (grid / carousel)",
+                            "name": "cards",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_ebb7b152e6a58"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_209fea772715d": {
+                    "key": "layout_209fea772715d",
+                    "name": "benefits_layout",
+                    "label": "Benefit list",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_7b7f181d35967",
+                            "label": "Benefit list",
+                            "name": "benefits",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_6fb5c2962b74a"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5aff578f024a0": {
+                    "key": "layout_5aff578f024a0",
+                    "name": "video_cards_layout",
+                    "label": "Video cards",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_d546e2f6883ea",
+                            "label": "Video cards",
+                            "name": "video_cards",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_172c12c47cb66"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_6b18902aba46d": {
+                    "key": "layout_6b18902aba46d",
+                    "name": "faq_layout",
+                    "label": "FAQ",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_41495c51883c4",
+                            "label": "FAQ",
+                            "name": "faq",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_dd8e1d012da54"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_0c3c448985f06": {
+                    "key": "layout_0c3c448985f06",
+                    "name": "contact_layout",
+                    "label": "Contact (team and form)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_b99a18be127b0",
+                            "label": "Contact (team and form)",
+                            "name": "contact",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_074f043926a11"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_66f1b1b1ff339": {
+                    "key": "layout_66f1b1b1ff339",
+                    "name": "cta_image_block_layout",
+                    "label": "CTA Image block",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_66f1b1b1ff33b",
+                            "label": "CTA image block",
+                            "name": "cta_image_block",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_66f1b10e221b6"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_66fd2d2f43fb9": {
+                    "key": "layout_66fd2d2f43fb9",
+                    "name": "wysiwyg_editor_layout",
+                    "label": "WYSIWYG Editor",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_66fd2d2f43fbb",
+                            "label": "WYSIWYG Editor",
+                            "name": "wysiwyg_editor",
+                            "aria-label": "",
+                            "type": "clone",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "clone": [
+                                "group_66fd1c3ba8339"
+                            ],
+                            "display": "seamless",
+                            "layout": "block",
+                            "prefix_label": 0,
+                            "prefix_name": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Add block"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": false,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796822400
+}

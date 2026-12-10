@@ -1,0 +1,17 @@
+.editor__lead-text {
+  font-size: 1.255rem;
+}
+
+.editor__button-wrapper.button-wrapper {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 6px;
+}
+
+.editor__button-wrapper.button-wrapper a {
+  margin: 0;
+  display: inline-flex;
+  padding: 12px 20px;
+  background: black;
+  color: white;
+}

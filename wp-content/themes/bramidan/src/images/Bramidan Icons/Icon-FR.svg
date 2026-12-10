@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="17.5mm" height="17.5mm" viewBox="0 0 49.61 49.61">
+  <path d="M0,24.8c0,10.8,6.9,19.98,16.54,23.39V1.42C6.9,4.82,0,14,0,24.8Z" style="fill: #428bc1; stroke-width: 0px;"/>
+  <path d="M49.61,24.8c0-10.8-6.9-19.98-16.54-23.39v46.77c9.63-3.41,16.54-12.59,16.54-23.39Z" style="fill: #e94d5c; stroke-width: 0px;"/>
+  <path d="M16.54,48.19c2.59.92,5.37,1.42,8.27,1.42s5.68-.5,8.27-1.42V1.42c-2.59-.91-5.37-1.42-8.27-1.42s-5.68.5-8.27,1.42v46.77Z" style="fill: #fafafa; stroke-width: 0px;"/>
+</svg>

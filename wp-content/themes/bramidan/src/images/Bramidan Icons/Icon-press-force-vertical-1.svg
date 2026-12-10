@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="17.01mm" height="17.85mm" viewBox="0 0 48.22 50.61">
+  <line x1="24.11" y1="34.08" x2="24.11" y2=".5" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  <path d="M20.43,39.47l3.2,5.54c.21.37.75.37.96,0l3.2-5.54c.21-.37-.05-.84-.48-.84h-6.39c-.43,0-.7.46-.48.84Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  <line x1=".5" y1="50.11" x2="47.72" y2="50.11" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+</svg>

@@ -1,0 +1,233 @@
+{
+  "key": "group_6715fd01997d8",
+  "title": "Hero block (subpage)",
+  "fields": [
+    {
+      "key": "field_6715fd019de6f",
+      "label": "ID",
+      "name": "hero_id",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 1,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_6715fd019de7a",
+      "label": "Media option",
+      "name": "media_option",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "choices": {
+        "image": "Image",
+        "video": "Video"
+      },
+      "default_value": "background_image",
+      "return_format": "value",
+      "multiple": 0,
+      "allow_null": 0,
+      "allow_in_bindings": 1,
+      "ui": 0,
+      "ajax": 0,
+      "placeholder": ""
+    },
+    {
+      "key": "field_6715fd019de83",
+      "label": "Heading",
+      "name": "hero_heading",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 1,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_6715fd019de8c",
+      "label": "Text",
+      "name": "hero_text",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "rows": 3,
+      "placeholder": "",
+      "new_lines": "br"
+    },
+    {
+      "key": "field_6715fd019de95",
+      "label": "Image",
+      "name": "hero_image",
+      "aria-label": "",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6715fd019de7a",
+            "operator": "==",
+            "value": "background_image"
+          }
+        ],
+        [
+          {
+            "field": "field_6715fd019de7a",
+            "operator": "==",
+            "value": "image"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array",
+      "library": "all",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "",
+      "allow_in_bindings": 1,
+      "preview_size": "medium"
+    },
+    {
+      "key": "field_6715fd019de9f",
+      "label": "Video",
+      "name": "hero_video",
+      "aria-label": "",
+      "type": "file",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6715fd019de7a",
+            "operator": "==",
+            "value": "video"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array",
+      "library": "all",
+      "min_size": "",
+      "max_size": "",
+      "mime_types": "",
+      "allow_in_bindings": 1
+    },
+    {
+      "key": "field_6715fd019dea8",
+      "label": "Overlay",
+      "name": "hero_overlay",
+      "aria-label": "",
+      "type": "color_picker",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "50",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "rgba(0,0,0,0.5)",
+      "enable_opacity": 1,
+      "return_format": "string",
+      "allow_in_bindings": 0
+    },
+    {
+      "key": "field_6715fd019deb2",
+      "label": "Button",
+      "name": "hero",
+      "aria-label": "",
+      "type": "clone",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "clone": [
+        "field_66f278c06c07a"
+      ],
+      "display": "seamless",
+      "layout": "block",
+      "prefix_label": 0,
+      "prefix_name": 1
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": [
+    "the_content",
+    "discussion",
+    "comments",
+    "author",
+    "format",
+    "send-trackbacks"
+  ],
+  "active": false,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1784024054
+}

@@ -1,0 +1,45 @@
+/* Bramidan design tokens (from the Bramidan design system, tokens.json) */
+@theme {
+  --font-sans: 'Epilogue', ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary pair */
+  --color-yellow: #f09f1a;
+  --color-yellow-50: #f7d27e;
+  --color-yellow-25: #fbe8bf;
+  --color-anthracite: #28313c;
+  --color-anthracite-50: #94979b;
+  --color-anthracite-25: #cacbcd;
+
+  /* Semantic */
+  --color-ink: #28313c;
+  --color-ink-muted: #4f5358;
+  --color-accent: #f09f1a;
+  --color-accent-text: #8a5200; /* eyebrow labels on light grounds (4.5:1+) */
+  --color-border: #dedede;
+  --color-surface: #f2ede5; /* dark-white */
+  --color-hero: #f4f3f1; /* hero background from the new hero layout */
+  --color-hero-squares: #f1c885; /* decorative squares in the new hero layout */
+
+  /* Secondary */
+  --color-sand: #ffd9a6;
+  --color-dark-green: #618a70;
+  --color-light-green: #72ba87;
+  --color-light-green-25: #dbede0;
+  --color-blue: #b3bcdb;
+  --color-blue-25: #ebedf6;
+  --color-silver-grey: #cac7c2;
+  --color-off-white: #f2f2f2;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@utility container {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+}

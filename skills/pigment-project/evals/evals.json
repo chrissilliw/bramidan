@@ -1,0 +1,23 @@
+{
+  "skill_name": "pigment-project",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a new ACF flexible block called Icon grid to the Pigment project, following existing block and component patterns.",
+      "expected_output": "Agent detects the custom theme directory first, uses WP-CLI for WordPress/ACF status when available, inspects ACF JSON, creates a block template under views/blocks, updates flexible-blocks.php dispatch, uses existing components, and preserves ACF key conventions without duplicate loaded keys.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Debug why app.css is not loading on the frontend in the Pigment project.",
+      "expected_output": "Agent detects the custom theme directory first, uses WP-CLI to inspect active theme/plugin state when available, checks manifest.json, Helper::assets(), Theme::addStyleAndScript(), build output, and runs or recommends pnpm build from the detected theme directory.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Review the Pigment project button component for bugs and safety issues.",
+      "expected_output": "Agent reviews views/components/common/button.php, identifies escaping and class typo risks, references ThemeHelper::attributeString(), and suggests scoped fixes with verification.",
+      "files": []
+    }
+  ]
+}

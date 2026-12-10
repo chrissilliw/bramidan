@@ -1,0 +1,20 @@
+# -----------------------------------------------------------------
+# Ignore for Deploy HQ
+# https://support.deployhq.com/articles/advanced-settings/deployignore
+# -----------------------------------------------------------------
+
+## Files to ignore
+package.json
+package-lock.json
+composer.json
+composer.lock
+.env.example
+docs/**
+
+## Folders to ignore
+wp-content/themes/**/node_modules/**
+.pnpm-store/**
+
+## MU-plugins: deploy only project-owned Composer Autoload
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/composer-autoload.php

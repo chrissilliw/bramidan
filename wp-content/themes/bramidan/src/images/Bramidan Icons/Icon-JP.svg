@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lag_1" data-name="Lag 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218.42 218.42">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f5f4f5;
+      }
+
+      .cls-2 {
+        fill: #e94d5c;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="109.21" cy="109.21" r="109.21"/>
+  <circle class="cls-2" cx="109.21" cy="109.21" r="43.68"/>
+</svg>

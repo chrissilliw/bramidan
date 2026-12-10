@@ -1,0 +1,24 @@
+{
+  "name": "pigment",
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview"
+  },
+  "browserslist": [
+    "last 2 versions"
+  ],
+  "dependencies": {
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-auto-height": "^8.6.0",
+    "embla-carousel-class-names": "^8.6.0"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^2.1.8",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/typography": "^0.5.20",
+    "http-proxy-middleware": "^4.2.0",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.3.3"
+  }
+}

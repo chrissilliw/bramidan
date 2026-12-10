@@ -1,0 +1,25 @@
+{
+  "name": "pigment/boilerplate",
+  "description": "Boilerplate theme",
+  "license": "proprietary",
+  "scripts": {
+    "lint:php": "phpcs --standard=phpcs.xml.dist",
+    "lint:php:fix": "phpcbf --standard=phpcs.xml.dist"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/php-compatibility": "^9.3",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "squizlabs/php_codesniffer": "^3.10",
+    "wp-coding-standards/wpcs": "^3.1",
+    "symfony/var-dumper": "^5.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "require": {
+    "gehrisandro/tailwind-merge-php": "^1.2"
+  }
+}

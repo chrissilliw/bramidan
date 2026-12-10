@@ -1,0 +1,10 @@
+.no-ms-expand::-ms-expand {
+  display: none;
+}
+
+.filter-none {
+  filter: none;
+}
+.filter-grayscale {
+  filter: grayscale(100%);
+}

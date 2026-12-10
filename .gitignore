@@ -1,0 +1,144 @@
+# -----------------------------------------------------------------
+# .gitignore for WordPress
+# Bare Minimum Git
+# http://ironco.de/bare-minimum-git/
+# ver 20150227
+#
+# Combination of:
+# https://gist.github.com/salcode/9940509
+# http://cdn.wpengine.com/wp-content/uploads/2013/10/recommended-gitignore-wp.txt
+#
+# -----------------------------------------------------------------
+
+# ignore everything in the root except these directories and files.
+/*
+!wp-content/
+!scripts/
+!skills/
+!skills/**
+!AGENTS.md
+!phpcs.xml.dist
+!package.json
+!docs
+
+# ignore all files starting with .
+.*
+
+# track this file .gitignore (i.e. do NOT ignore it)
+!.gitignore
+!.babelrc
+!.deployignore
+!.gitignore_wordpress_projects
+!.keep
+!.prettierrc
+
+# track .editorconfig file (i.e. do NOT ignore it)
+!.editorconfig
+
+# track gulpfile and package.json in the root (i.e. do NOT ignore it)
+!gulpfile.js
+!package.json
+
+# ignore all files that start with ~
+~*
+
+# ignore OS generated files
+ehthumbs.db
+Thumbs.db
+
+# ignore Editor files
+*.sublime-project
+*.sublime-workspace
+*.komodoproject
+
+# ignore log files and databases
+*.log
+*.sql
+*.sqlite
+
+# ignore compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# ignore packaged files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ignore everything in the "wp-content" directory, except:
+# "plugins" directory
+# "themes" directory
+wp-content/*
+!wp-content/plugins/
+!wp-content/themes/
+
+
+# Add custom error handling files
+!wp-content/php-error.php
+!wp-content/mu-plugins
+wp-content/mu-plugins/*
+!wp-content/mu-plugins/_error-handling.php
+!wp-content/mu-plugins/composer-autoload.php
+
+# wpengine specific
+.smushit-status
+.gitattributes
+_wpeprivate
+wp-content/object-cache.php
+wp-content/mu-plugins/mu-plugin.php
+wp-content/mu-plugins/slt-force-strong-passwords.php
+wp-content/mu-plugins/limit-login-attempts
+wp-content/mu-plugins/wpengine-common
+wp-content/mysql.sql
+
+# ignore these plugins
+wp-content/plugins/hello.php
+
+# ignore specific themes
+wp-content/themes/twenty*/
+
+# include api test files
+!api
+!api/*
+# ignore node/grunt dependency directories
+node_modules/
+
+# include .env file
+!.env.sample
+
+# exclude php codesniffer
+phpcs.xml
+
+# Composer Vendor Directory #
+#############################
+/vendor/
+!composer.json
+!composer.lock
+!readme.md
+
+# ignore build files (if build pipeline created on DeployHQ) #
+#################
+wp-content/themes/**/build/
+wp-content/themes/**/manifest.json
+
+# Added by code-review-graph
+.code-review-graph/
+
+# Public repo: code only (decided 2026-12-10)
+# Third-party and paid plugins stay out of the repo (install them per environment)
+wp-content/plugins/*
+!wp-content/plugins/index.php
+# Client documents stay local
+docs/*.docx
+docs/client-feedback-todo.md
+docs/bramidan-b3-figma-mapping*.md
+wp-content/themes/bramidan/src/images/Bramidan Icons/*.pdf

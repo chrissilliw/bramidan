@@ -1,0 +1,324 @@
+/* Mega menu (views/components/menu/mega-menu.php) – Bramidan design system.
+   Plain CSS with a .bdm- prefix so the same rules also work in the static Light Refresh page
+   (original/bramidanusa-new-original.html has a copy of this file).
+   Opens on hover and keyboard focus without JavaScript; in the theme, mega-menu.js adds
+   .bdm--js (click/tap to open, Escape to close) and sets .is-open on the open item.
+   The header element around it must be position: relative (the panel spans its full width). */
+
+.bdm {
+  --bdm-ink: #28313c;
+  --bdm-ink-muted: #4f5358;
+  --bdm-yellow: #f09f1a;
+  --bdm-accent-text: #8a4100;
+  --bdm-surface: #f4f3f1;
+  --bdm-border: #dedede;
+  /* Panel colours from the Figma mega menu design */
+  --bdm-panel-ink: #2b2b2a;
+  --bdm-panel-muted: #5c5c5a;
+  --bdm-panel-eyebrow: #6b6965;
+  --bdm-panel-line: #e2e0dc;
+  --bdm-tagline-ink: #22303d;
+  --bdm-gutter: 64px;
+  font-family: 'Epilogue', system-ui, sans-serif;
+  color: var(--bdm-ink);
+  align-self: stretch;
+  display: flex;
+}
+.bdm *,
+.bdm *::before,
+.bdm *::after {
+  box-sizing: border-box;
+}
+.bdm ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bdm p {
+  margin: 0;
+}
+.bdm a {
+  color: var(--bdm-ink);
+  text-decoration: none;
+}
+
+/* Top-level bar */
+.bdm-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+}
+.bdm-item {
+  position: static;
+  display: flex;
+}
+.bdm-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  background: none;
+  font: 600 16px/1 'Epilogue', system-ui, sans-serif;
+  color: var(--bdm-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bdm-trigger:focus-visible {
+  outline: 2px solid var(--bdm-ink);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.bdm-chevron {
+  transition: transform 0.2s ease;
+}
+
+/* Panel: full width under the header; its second shadow dims the page below (clipped to below the panel) */
+.bdm-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  background: #fff;
+  border-top: 1px solid var(--bdm-panel-line);
+  box-shadow: 0 24px 40px rgba(30, 30, 29, 0.12), 0 0 0 100vmax rgba(30, 30, 29, 0.4);
+  clip-path: inset(0 -100vmax -100vmax -100vmax);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  /* closing: a short grace period (0.08s) so the pointer can move from the bar into the panel */
+  transition: opacity 0.18s ease 0.08s, transform 0.18s ease 0.08s, visibility 0s linear 0.26s;
+}
+
+/* Open: hover or keyboard focus (no JS), or .is-open (JS) */
+.bdm:not(.bdm--js) .bdm-item:hover > .bdm-panel,
+.bdm:not(.bdm--js) .bdm-item:focus-within > .bdm-panel,
+.bdm--js .bdm-item:not(.is-suppressed):hover > .bdm-panel,
+.bdm .bdm-item.is-open > .bdm-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.18s ease 0.05s, transform 0.18s ease 0.05s, visibility 0s linear 0s;
+}
+.bdm:not(.bdm--js) .bdm-item:hover > .bdm-trigger,
+.bdm:not(.bdm--js) .bdm-item:focus-within > .bdm-trigger,
+.bdm--js .bdm-item:not(.is-suppressed):hover > .bdm-trigger,
+.bdm .bdm-item.is-open > .bdm-trigger {
+  border-bottom-color: var(--bdm-yellow);
+}
+.bdm:not(.bdm--js) .bdm-item:hover .bdm-chevron,
+.bdm:not(.bdm--js) .bdm-item:focus-within .bdm-chevron,
+.bdm--js .bdm-item:not(.is-suppressed):hover .bdm-chevron,
+.bdm .bdm-item.is-open .bdm-chevron {
+  transform: rotate(180deg);
+}
+
+/* Panel content: link columns (left) and image card (right) */
+.bdm-panel__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 36px var(--bdm-gutter);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+.bdm-cols {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: repeat(var(--bdm-cols, 4), minmax(0, 300px));
+  column-gap: 32px;
+}
+.bdm-cols--split {
+  grid-template-columns: repeat(var(--bdm-cols, 2), minmax(0, 1fr));
+}
+.bdm-col {
+  min-width: 0;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.bdm-col--split {
+  max-width: none;
+}
+.bdm-col--split .bdm-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+}
+
+/* Column heading */
+.bdm-eyebrow {
+  margin: 0 !important;
+  padding: 0 10px 10px;
+  font: 600 12px/1.3 'Epilogue', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bdm-panel-eyebrow);
+}
+.bdm-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Menu link: title and short description */
+.bdm .bdm-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--bdm-panel-ink);
+  transition: background-color 0.15s ease;
+}
+.bdm-link:hover,
+.bdm-link:focus-visible {
+  background: var(--bdm-surface);
+}
+.bdm-link:focus-visible,
+.bdm-more:focus-visible,
+.bdm-card:focus-visible {
+  outline: 2px solid var(--bdm-ink);
+  outline-offset: 2px;
+}
+.bdm-link b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.bdm-link span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--bdm-panel-muted);
+}
+
+/* "See all" link under a column (accent colour, arrow moves on hover) */
+.bdm .bdm-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 4px 10px;
+  font: 600 14px/1.3 'Epilogue', system-ui, sans-serif;
+  color: var(--bdm-accent-text);
+}
+.bdm-more .bdm-arrow {
+  width: 16px;
+  height: 16px;
+}
+.bdm-more:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+.bdm-arrow {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.bdm-more:hover .bdm-arrow,
+.bdm-card:hover .bdm-arrow {
+  transform: translateX(4px);
+}
+
+/* Image card (right) */
+.bdm .bdm-card {
+  flex: 0 0 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--bdm-border);
+  border-radius: 22px;
+  background: var(--bdm-surface);
+  color: var(--bdm-panel-ink);
+  transition: border-color 0.15s ease;
+}
+.bdm-card:hover {
+  border-color: #c9c6c0;
+}
+.bdm .bdm-card__image {
+  display: block;
+  width: 100%;
+  height: 170px;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.bdm-card__title {
+  font: 600 22px/1.15 'Epilogue', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.bdm-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font: 600 14px/1.3 'Epilogue', system-ui, sans-serif;
+  color: var(--bdm-accent-text);
+}
+.bdm-card:hover .bdm-card__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Yellow strip with the tagline */
+.bdm-foot {
+  border-top: 1px solid var(--bdm-panel-line);
+  background: var(--bdm-yellow);
+}
+.bdm .bdm-tagline {
+  margin: 0;
+  padding: 15px var(--bdm-gutter) 13px;
+  text-align: center;
+  font: 600 16px/1.3 'Epilogue', system-ui, sans-serif;
+  color: var(--bdm-tagline-ink);
+}
+
+/* Mobile and tablet use the mobile menu */
+@media (max-width: 1023px) {
+  .bdm {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
+  .bdm {
+    --bdm-gutter: 40px;
+  }
+  .bdm-bar {
+    gap: 22px;
+  }
+  .bdm-panel__inner {
+    gap: 24px;
+  }
+  .bdm-cols {
+    column-gap: 16px;
+  }
+  .bdm-trigger {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bdm-panel,
+  .bdm-chevron,
+  .bdm-arrow {
+    transition: none;
+  }
+}
+
+/* Yellow header: the open/hover line under a menu item is grey, since yellow would not show */
+.bd-header-yellow .bdm {
+  --bdm-trigger-line: var(--bdm-ink);
+}
+.bd-header-yellow .bdm:not(.bdm--js) .bdm-item:hover > .bdm-trigger,
+.bd-header-yellow .bdm:not(.bdm--js) .bdm-item:focus-within > .bdm-trigger,
+.bd-header-yellow .bdm--js .bdm-item:not(.is-suppressed):hover > .bdm-trigger,
+.bd-header-yellow .bdm .bdm-item.is-open > .bdm-trigger {
+  border-bottom-color: var(--bdm-trigger-line);
+}

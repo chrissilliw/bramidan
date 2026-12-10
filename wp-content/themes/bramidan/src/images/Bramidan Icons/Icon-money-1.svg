@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31.31 50.61">
+  <path d="m.61,44.13h0s0,1.93,0,1.93v1.99c0,1.13,6.73,2.05,15.04,2.05,8.31,0,15.04-.92,15.04-2.05v-1.99s0-1.93,0-1.93h0" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  <g>
+    <path d="m30.7,39.95h0c0-1.13-6.73-2.05-15.04-2.05s-15.04.92-15.04,2.05h0" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <path d="m.61,41.89v1.99c0,1.13,6.73,2.05,15.04,2.05,8.31,0,15.04-.92,15.04-2.05v-1.99s0-1.93,0-1.93h0c0,1.13-6.73,2.05-15.04,2.05-8.31,0-15.04-.92-15.04-2.05h0s0,1.93,0,1.93Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  </g>
+  <g>
+    <path d="m30.47,22.72h0c-.1-1.13-6.89-1.46-15.16-.74-8.28.72-14.9,2.22-14.81,3.35h0" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <path d="m.67,27.25l.17,1.98c.1,1.13,6.89,1.46,15.16.74,8.28-.72,14.9-2.22,14.81-3.35l-.17-1.98-.17-1.93h0c.1,1.13-6.53,2.63-14.81,3.35-8.28.72-15.06.39-15.16-.74h0s.17,1.93.17,1.93Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  </g>
+  <g>
+    <path d="m30.78,7.16h0c.23-1.11-6.18-3.36-14.32-5.04S1.55,0,1.32,1.11h0" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+    <path d="m.93,3l-.4,1.95c-.23,1.11,6.18,3.36,14.32,5.04,8.14,1.67,14.92,2.13,15.14,1.02l.4-1.95.39-1.89h0c-.23,1.11-7.01.65-15.14-1.02C7.5,4.47,1.09,2.21,1.32,1.11h0s-.39,1.89-.39,1.89Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round;"/>
+  </g>
+</svg>
