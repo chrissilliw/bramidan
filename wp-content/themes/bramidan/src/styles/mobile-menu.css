@@ -177,7 +177,7 @@
 }
 .bdmm-group {
   margin: 0;
-  padding: 13px 20px 11px;
+  padding: 20px 20px 18px;
   background: #fbf9f6;
   font-size: 12px;
   font-weight: 700;
@@ -196,9 +196,6 @@
   line-height: 1.25;
   color: #22303d;
   text-decoration: none;
-}
-.bdmm-link:hover {
-  text-decoration: underline;
 }
 .bdmm-link--more {
   gap: 6px;
@@ -221,4 +218,54 @@
 /* Page behind the open menu does not scroll */
 .mobile-menu-active {
   overflow: hidden;
+}
+
+/* Hover (mouse or trackpad): the whole row turns the mega menu's hover colour (--bdm-surface) */
+.bdmm-row,
+.bdmm-link,
+.bdmm-acc__toggle {
+  transition: background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .bdmm-row:hover,
+  .bdmm-link:hover,
+  .bdmm-acc__toggle:hover {
+    background: #f4f3f1;
+  }
+}
+
+/* Groups as accordions (design panel "Mobile menu → Groups in the lists"): <details> with a shared
+   name, so the browser keeps only one open at a time. All closed, chevron on the right. */
+.bdmm [data-variant][hidden] {
+  display: none;
+}
+.bdmm-acc + .bdmm-acc {
+  border-top: 1px solid #ece8e1;
+}
+.bdmm-acc__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.bdmm-acc__toggle::-webkit-details-marker {
+  display: none;
+}
+.bdmm-acc__toggle:focus-visible {
+  outline: 2px solid #28313c;
+  outline-offset: -2px;
+}
+.bdmm-acc__chevron {
+  flex: none;
+  margin: -4px 0;
+  color: #22303d;
+  transition: transform 0.2s ease;
+}
+.bdmm-acc[open] > .bdmm-acc__toggle .bdmm-acc__chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bdmm-acc__chevron { transition: none; }
 }

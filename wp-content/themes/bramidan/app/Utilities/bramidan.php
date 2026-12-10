@@ -82,3 +82,57 @@ if (!function_exists('bd_market_is')) {
         return in_array(bd_site_market(), (array) $markets, true);
     }
 }
+
+/**
+ * Bramidan icon, printed inline so it takes the text colour (currentColor).
+ * Icons: src/images/brand/icons/{name}.svg, copies of the client's files in src/images/Bramidan Icons/
+ * (the "-2" versions). Their own colours are swapped for currentColor; the line weight is set in CSS
+ * (.bd-icon in src/styles/custom-components.css), so it stays the same at every size.
+ *
+ * @param string $name  File name without .svg, e.g. 'download'.
+ * @param array  $args  'size' (px, longest side, default 24) and 'class' (extra classes).
+ * @return string SVG markup, or '' when the icon is missing.
+ */
+function bd_icon($name, $args = [])
+{
+    static $cache = [];
+    $args = wp_parse_args($args, ['size' => 24, 'class' => '']);
+
+    if (!isset($cache[$name])) {
+        $cache[$name] = '';
+        foreach (['build', 'src'] as $dir) {
+            $file = get_template_directory() . "/{$dir}/images/brand/icons/" . sanitize_file_name($name) . '.svg';
+            if (is_readable($file)) {
+                $cache[$name] = (string) file_get_contents($file);
+                break;
+            }
+        }
+    }
+    $svg = $cache[$name];
+    if ($svg === '' || !preg_match('/viewBox="([\d.\s-]+)"/', $svg, $box)) {
+        return '';
+    }
+
+    // Size from the viewBox, keeping the icon's proportions
+    $parts = array_map('floatval', preg_split('/\s+/', trim($box[1])));
+    $w = $parts[2] ?? 1;
+    $h = $parts[3] ?? 1;
+    $scale = (int) $args['size'] / max($w, $h);
+    $width = round($w * $scale, 2);
+    $height = round($h * $scale, 2);
+
+    // Their colours (greys and the white play icon) become currentColor; the <style> block is dropped
+    // and its line settings go on the root, where the lines inherit them.
+    $svg = preg_replace('/<\?xml[^>]*\?>\s*/', '', $svg);
+    $svg = preg_replace('/<defs>\s*<style>.*?<\/style>\s*<\/defs>\s*/s', '', $svg);
+    $svg = preg_replace('/#(283138|2e343a|23313d|1e1e1c|22303d|fff|ffffff)\b/i', 'currentColor', $svg);
+    $svg = preg_replace('/<svg\b[^>]*>/', sprintf(
+        '<svg class="bd-icon %s" xmlns="http://www.w3.org/2000/svg" viewBox="%s" width="%s" height="%s" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">',
+        esc_attr($args['class']),
+        esc_attr($box[1]),
+        $width,
+        $height
+    ), $svg, 1);
+
+    return trim($svg);
+}

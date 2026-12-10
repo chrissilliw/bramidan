@@ -93,11 +93,11 @@ $contact_link = 'inline-flex items-center gap-1.5 min-h-8 text-[15px] text-anthr
                             <p class="m-0 mt-0.5 mb-1.5 text-[15px] text-ink-muted"><?php echo esc_html($person['title']); ?></p>
                             <div class="flex flex-wrap gap-x-5 gap-y-1">
                                 <a href="tel:<?php echo esc_attr(preg_replace('/\D/', '', $person['phone'])); ?>" class="<?php echo $contact_link; ?>">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+                                    <?php echo bd_icon('phone', ['size' => 16]); ?>
                                     <?php echo esc_html($person['phone']); ?>
                                 </a>
                                 <a href="mailto:<?php echo esc_attr($person['email']); ?>" class="<?php echo $contact_link; ?>">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                                    <?php echo bd_icon('mail', ['size' => 16]); ?>
                                     <?php echo esc_html($person['email']); ?>
                                 </a>
                             </div>

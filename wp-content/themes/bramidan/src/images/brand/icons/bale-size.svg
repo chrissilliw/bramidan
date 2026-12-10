@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="17.63mm" height="17.63mm" viewBox="0 0 49.97 49.97">
+  <line x1="37.89" y1="45.26" x2="4.71" y2="45.26" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+  <line x1="4.71" y1="12.08" x2="4.71" y2="45.26" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+  <path d="M43.23,48.9l5.47-3.16c.37-.21.37-.74,0-.95l-5.47-3.16c-.37-.21-.83.05-.83.48v6.32c0,.42.46.69.83.48Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+  <path d="M8.35,6.75L5.19,1.28c-.21-.37-.74-.37-.95,0L1.07,6.75c-.21.37.05.83.48.83h6.32c.42,0,.69-.46.48-.83Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+</svg>

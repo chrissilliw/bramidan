@@ -51,6 +51,8 @@ class MobileMenu {
 
   show(name, opener) {
     this.views.forEach((view) => (view.hidden = view.dataset.view !== name));
+    // Accordions (design panel option) start closed in every list
+    this.menu.querySelectorAll('.bdmm-acc[open]').forEach((acc) => acc.removeAttribute('open'));
     this.menu.querySelector('.bdmm-content')?.scrollTo(0, 0);
     this.menu.querySelectorAll('.js-mm-open').forEach((btn) => btn.setAttribute('aria-expanded', btn.dataset.target === name ? 'true' : 'false'));
     if (opener) {

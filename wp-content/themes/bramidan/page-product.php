@@ -20,6 +20,18 @@ get_header(); ?>
     // Product options: BRA-IN, custom colour, auto lock (shared card grid, no card, square images)
     get_template_part('views/sections/product-options');
 
+    // Get your machine a BRA-IN (not in Figma: live B3 page, mapping file 6.3)
+    get_template_part('views/sections/product-bra-in');
+
+    // Our quiet machines (not in Figma: live B3 page, mapping file 6.2). The hero's dB badge links here.
+    get_template_part('views/sections/product-noise');
+
+    // FAQ (not in Figma: live B3 page, mapping file 6.4)
+    get_template_part('views/sections/product-faq');
+
+    // Contact: team tabs and form. Every "Ask for a quote" links here (#sp-contact-on-product)
+    get_template_part('views/sections/product-contact');
+
     // Waste type pop-ups, opened from the "Suitable for" chips in the hero
     get_template_part('views/sections/product-waste-types');
     ?>

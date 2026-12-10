@@ -505,12 +505,15 @@ img#wpstats{display:none}
 #masthead.bdx-header .bdx-topbar a { color: rgb(255 255 255 / .9); text-decoration: none; font: inherit; }
 #masthead.bdx-header .bdx-topbar a:hover { color: #fff; }
 #masthead.bdx-header .bdx-topbar__site { color: rgb(255 255 255 / .9); }
-@media (max-width: 639px) { #masthead.bdx-header .bdx-topbar__links a + a, #masthead.bdx-header .bdx-topbar__site { display: none; } }
+/* Top bar: desktop only; on mobile its links are in the mobile menu */
+@media (max-width: 1023px) { #masthead.bdx-header .bdx-topbar { display: none; } }
 #masthead.bdx-header .bdx-nav { position: relative; display: block; width: auto; background: #f09f1a; border-bottom: 1.5px solid #e2e0dc; margin: 0; padding: 0; }
 #masthead.bdx-header .bdx-nav__inner { display: flex; align-items: center; gap: 32px; min-height: 76px; }
 @media (min-width: 1024px) { #masthead.bdx-header .bdx-nav__inner { gap: 40px; } }
 #masthead.bdx-header .bdx-logo { display: inline-flex; align-items: center; flex: none; }
-#masthead.bdx-header .bdx-logo img { display: block; height: 44px; width: auto; max-width: none; }
+#masthead.bdx-header .bdx-logo img { display: block; height: 40px; width: auto; max-width: none; }
+/* Mobile: 64px high with the line, logo 40px, as the open mobile menu's top bar */
+@media (max-width: 1023px) { #masthead.bdx-header .bdx-nav__inner { min-height: 62.5px; } }
 @media (min-width: 1024px) { #masthead.bdx-header .bdx-logo img { height: 54px; } }
 #masthead.bdx-header .bdx-actions { display: flex; align-items: center; gap: 15px; margin-left: auto; }
 #masthead.bdx-header .bdx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -522,7 +525,7 @@ img#wpstats{display:none}
 #masthead.bdx-header .bdx-search__field:focus-within { width: min(340px, calc(100vw - 40px)); background: #fff; box-shadow: 0 0 0 1px #28313c; cursor: auto; }
 #masthead.bdx-header .bdx-search__field:focus-within .bdx-search__input { cursor: text; }
 #masthead.bdx-header .bdx-search__field:focus-within .bdx-search__input::placeholder { color: #4f5358; }
-#masthead.bdx-header .bdx-icon-btn { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 1px solid #28313c; border-radius: 8px; background: transparent; transition: background-color .15s ease; }
+#masthead.bdx-header .bdx-icon-btn { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 0; border-radius: 8px; background: transparent; transition: background-color .15s ease; }
 #masthead.bdx-header .bdx-icon-btn:hover { background: rgb(255 255 255 / .25); }
 #masthead.bdx-header .bdx-icon-btn img { display: block; width: 24px; height: 18px; max-width: none; }
 /* Mega menu on the yellow bar: client button styles off, grey hover line */
@@ -536,7 +539,7 @@ img#wpstats{display:none}
 #masthead.bdx-header .bdx-burger span:nth-child(1) { top: 14px; }
 #masthead.bdx-header .bdx-burger span:nth-child(2) { top: 21px; }
 #masthead.bdx-header .bdx-burger span:nth-child(3) { top: 28px; }
-@media (max-width: 1023px) { #masthead.bdx-header .bdx-burger { display: block; } #masthead.bdx-header .bdx-actions { gap: 12px; } }
+@media (max-width: 1023px) { #masthead.bdx-header .bdx-burger { display: block; margin-right: -10px; } #masthead.bdx-header .bdx-actions { gap: 12px; } }
 
 /* Search in the dark top bar: bare white icon that opens into a white field to the left */
 #masthead.bdx-header .bdx-topbar__right { display: flex; align-items: center; gap: 20px; }
@@ -547,6 +550,25 @@ img#wpstats{display:none}
 #masthead.bdx-header .bdx-search__input { padding-left: 32px; font-size: 14px; }
 #masthead.bdx-header .bdx-search__field:focus-within { width: min(320px, calc(100vw - 40px)); border-color: #fff; box-shadow: none; }
 #masthead.bdx-header .bdx-search__field:focus-within .bdx-search__icon { color: #28313c; }
+
+
+/* About Bramidan figures: every number sits where it does with a one-line label, also when the label wraps
+   (e.g. "Distributors around the world"). The icon is 25% of the block wide from 1280px, so the number's
+   offset is (icon − number line − one label line) / 2 = 12.5% − 21.6px. Nothing else moves. */
+@media (min-width: 1280px) {
+  #homepage-about-us-1 .sp-fact-icons > .sp-text-box { justify-content:flex-start !important; padding-top:max(0px, calc(12.5% - 21.6px)) !important; }
+}
+
+
+/* Slider arrows (driven by the main page's original-sliders.js): dimmed at either end of the row */
+.swipe-wrapper .sp-swipe-left-arrow.is-disabled, .swipe-wrapper .sp-swipe-right-arrow.is-disabled { opacity:.35; cursor:default !important; pointer-events:none; }
+.swipe-wrapper .sp-swipe-left-arrow:focus-visible, .swipe-wrapper .sp-swipe-right-arrow:focus-visible { outline:2px solid #28313c; outline-offset:3px; border-radius:50%; }
+
+/* Slider dots, same as the product page's image dots: 8px grey dots, the active one a 20px dark pill */
+.swipe-wrapper .sp-swipe-dots { display:flex !important; justify-content:center; align-items:center; gap:6px; }
+.swipe-wrapper .sp-swipe-dot { width:8px !important; height:8px !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:999px !important; background:rgb(40 49 60 / .3) !important; transition:width .15s ease, background-color .15s ease; }
+.swipe-wrapper .sp-swipe-dot.active { width:20px !important; background:#28313c !important; }
+@media (prefers-reduced-motion: reduce) { .swipe-wrapper .sp-swipe-dot { transition:none; } }
 </style>
 <style id="bdx-mobile-menu">
 /* Mobile menu: the theme's src/styles/mobile-menu.css scoped to #masthead.bdx-header, plus the CSS-only switching */
@@ -681,7 +703,7 @@ img#wpstats{display:none}
   outline: none;
 }#masthead.bdx-header .bdmm-group {
   margin: 0;
-  padding: 13px 20px 11px;
+  padding: 20px 20px 18px;
   background: #fbf9f6;
   font-size: 12px;
   font-weight: 700;
@@ -699,8 +721,6 @@ img#wpstats{display:none}
   line-height: 1.25;
   color: #22303d;
   text-decoration: none;
-}#masthead.bdx-header .bdmm-link:hover {
-  text-decoration: underline;
 }#masthead.bdx-header .bdmm-link--more {
   gap: 6px;
   font-weight: 700;
@@ -739,6 +759,21 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 /* Closed header on mobile: logo and burger only */
 @media (max-width: 1023px) { #masthead.bdx-header .bdx-search, #masthead.bdx-header .bdx-actions > .bdx-icon-btn { display: none; } }
 #masthead.bdx-header label.bdx-burger { cursor: pointer; }
+
+/* Hover: the whole row turns the mega menu's hover colour (same as the theme's mobile-menu.css) */
+#masthead.bdx-header .bdmm-row, #masthead.bdx-header .bdmm-link, #masthead.bdx-header .bdmm-acc__toggle { transition: background-color .15s ease; }
+@media (hover: hover) { #masthead.bdx-header .bdmm-row:hover, #masthead.bdx-header .bdmm-link:hover, #masthead.bdx-header .bdmm-acc__toggle:hover { background: #f4f3f1; } }
+/* Groups as accordions (design panel "Mobile menu → Groups in the lists"); <details> with a shared name: one open at a time */
+#masthead.bdx-header .bdx-mm [data-variant][hidden] { display: none !important; }
+#masthead.bdx-header .bdmm-acc { margin: 0; }
+#masthead.bdx-header .bdmm-acc + .bdmm-acc { border-top: 1px solid #ece8e1; }
+#masthead.bdx-header .bdmm-acc__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+#masthead.bdx-header .bdmm-acc__toggle::-webkit-details-marker { display: none; }
+#masthead.bdx-header .bdmm-acc__toggle::marker { content: ""; }
+#masthead.bdx-header .bdmm-acc__toggle:focus-visible { outline: 2px solid #28313c; outline-offset: -2px; }
+#masthead.bdx-header .bdmm-acc__chevron { flex: none; margin: -4px 0; color: #22303d; transition: transform .2s ease; }
+#masthead.bdx-header .bdmm-acc[open] > .bdmm-acc__toggle .bdmm-acc__chevron { transform: rotate(180deg); }
+
 </style>
 </head>
 
@@ -996,7 +1031,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 
 	<!-- Mobile menu (copy of views/components/menu/mobile-menu.php). This page has no JavaScript, so it opens and
 	     drills down with a checkbox and radio buttons: #bdx-mm-open opens it, the bdx-mm-view radios pick the list. -->
-	<div class="bdmm bdx-mm" role="dialog" aria-label="Menu">
+	<div class="bdmm bdx-mm" data-bd-section="mobile-menu" role="dialog" aria-label="Menu">
 		<input type="radio" name="bdx-mm-view" id="bdx-mm-v-root" class="bdx-mm-input" checked>
 		<input type="radio" name="bdx-mm-view" id="bdx-mm-v-products" class="bdx-mm-input">
 		<input type="radio" name="bdx-mm-view" id="bdx-mm-v-solutions" class="bdx-mm-input">
@@ -1038,6 +1073,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<label for="bdx-mm-v-root" class="bdmm-icon" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></label>
 					<p class="bdmm-back__title">Products</p>
 				</div>
+<div data-variant="list">
 				<p class="bdmm-group">Balers</p>
 				<ul class="bdmm-links">
 					<li><a class="bdmm-link" href="javascript:void(0)">Vertical balers</a></li>
@@ -1062,6 +1098,42 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<li><a class="bdmm-link" href="javascript:void(0)">BRA-IN monitoring</a></li>
 					<li><a class="bdmm-link" href="javascript:void(0)">Bramidan Certify</a></li>
 				</ul>
+				</div>
+				<!-- Accordions: one open at a time (shared name) -->
+				<div data-variant="accordion" hidden>
+					<details class="bdmm-acc" name="bdx-mm-acc-products">
+						<summary class="bdmm-group bdmm-acc__toggle">Balers<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Vertical balers</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Horizontal balers</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Cardboard balers</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Used balers</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-products">
+						<summary class="bdmm-group bdmm-acc__toggle">Compactors<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Mobile compactors</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Stationary compactors</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">All compactors</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-products">
+						<summary class="bdmm-group bdmm-acc__toggle">Equipment<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Drum Press DP16</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">EPS Granulator</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Tipping system CT</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-products">
+						<summary class="bdmm-group bdmm-acc__toggle">Digital &amp; training<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">BRA-IN monitoring</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Bramidan Certify</a></li>
+				</ul>
+					</details>
+				</div>
 				<a class="bdmm-link bdmm-link--more" href="javascript:void(0)">View all products <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="bdmm-view bdx-mm-view-solutions">
@@ -1069,6 +1141,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<label for="bdx-mm-v-root" class="bdmm-icon" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></label>
 					<p class="bdmm-back__title">Solutions</p>
 				</div>
+<div data-variant="list">
 				<p class="bdmm-group">By waste type</p>
 				<ul class="bdmm-links">
 					<li><a class="bdmm-link" href="javascript:void(0)">Cardboard</a></li>
@@ -1089,6 +1162,34 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<li><a class="bdmm-link" href="javascript:void(0)">Waste management &amp; recycling</a></li>
 					<li><a class="bdmm-link" href="javascript:void(0)">All industries</a></li>
 				</ul>
+				</div>
+				<!-- Accordions: one open at a time (shared name) -->
+				<div data-variant="accordion" hidden>
+					<details class="bdmm-acc" name="bdx-mm-acc-solutions">
+						<summary class="bdmm-group bdmm-acc__toggle">By waste type<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Cardboard</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Paper</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Plastic</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">EPS / foam</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Metal</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Textile</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Which waste fractions can you bale?</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-solutions">
+						<summary class="bdmm-group bdmm-acc__toggle">By industry<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Retail</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Manufacturing &amp; distribution</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Hotels &amp; restaurants</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Public sector</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Small &amp; medium businesses</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Waste management &amp; recycling</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">All industries</a></li>
+				</ul>
+					</details>
+				</div>
 				<a class="bdmm-link bdmm-link--more" href="javascript:void(0)">Which waste can you bale? <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="bdmm-view bdx-mm-view-service">
@@ -1096,6 +1197,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<label for="bdx-mm-v-root" class="bdmm-icon" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></label>
 					<p class="bdmm-back__title">Service &amp; support</p>
 				</div>
+<div data-variant="list">
 				<p class="bdmm-group">Keep your machine running</p>
 				<ul class="bdmm-links">
 					<li><a class="bdmm-link" href="javascript:void(0)">Service &amp; maintenance</a></li>
@@ -1113,6 +1215,33 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<li><a class="bdmm-link" href="javascript:void(0)">FAQ</a></li>
 					<li><a class="bdmm-link" href="javascript:void(0)">Headquarters</a></li>
 				</ul>
+				</div>
+				<!-- Accordions: one open at a time (shared name) -->
+				<div data-variant="accordion" hidden>
+					<details class="bdmm-acc" name="bdx-mm-acc-service">
+						<summary class="bdmm-group bdmm-acc__toggle">Keep your machine running<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Service &amp; maintenance</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Service agreements</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Spare parts</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-service">
+						<summary class="bdmm-group bdmm-acc__toggle">Digital &amp; training<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">BRA-IN remote support</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Bramidan Certify</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Safety standards</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-service">
+						<summary class="bdmm-group bdmm-acc__toggle">Get answers<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">FAQ</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Headquarters</a></li>
+				</ul>
+					</details>
+				</div>
 				<a class="bdmm-link bdmm-link--more" href="javascript:void(0)">Book a service visit <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="bdmm-view bdx-mm-view-insights">
@@ -1120,6 +1249,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<label for="bdx-mm-v-root" class="bdmm-icon" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></label>
 					<p class="bdmm-back__title">Insights</p>
 				</div>
+<div data-variant="list">
 				<p class="bdmm-group">Guides &amp; knowledge</p>
 				<ul class="bdmm-links">
 					<li><a class="bdmm-link" href="javascript:void(0)">News &amp; articles</a></li>
@@ -1133,6 +1263,27 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<li><a class="bdmm-link" href="javascript:void(0)">Responsible waste handling</a></li>
 					<li><a class="bdmm-link" href="javascript:void(0)">Certifications</a></li>
 				</ul>
+				</div>
+				<!-- Accordions: one open at a time (shared name) -->
+				<div data-variant="accordion" hidden>
+					<details class="bdmm-acc" name="bdx-mm-acc-insights">
+						<summary class="bdmm-group bdmm-acc__toggle">Guides &amp; knowledge<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">News &amp; articles</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">FAQ</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Safety standards</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Which waste can you bale?</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-insights">
+						<summary class="bdmm-group bdmm-acc__toggle">Proof &amp; responsibility<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Customer references</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Responsible waste handling</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Certifications</a></li>
+				</ul>
+					</details>
+				</div>
 				<a class="bdmm-link bdmm-link--more" href="javascript:void(0)">Browse all articles <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="bdmm-view bdx-mm-view-about">
@@ -1140,6 +1291,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<label for="bdx-mm-v-root" class="bdmm-icon" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></label>
 					<p class="bdmm-back__title">About us</p>
 				</div>
+<div data-variant="list">
 				<p class="bdmm-group">Company</p>
 				<ul class="bdmm-links">
 					<li><a class="bdmm-link" href="javascript:void(0)">Bramidan Group</a></li>
@@ -1152,6 +1304,26 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 					<li><a class="bdmm-link" href="javascript:void(0)">Find an authorised partner</a></li>
 					<li><a class="bdmm-link" href="javascript:void(0)">Job &amp; career</a></li>
 				</ul>
+				</div>
+				<!-- Accordions: one open at a time (shared name) -->
+				<div data-variant="accordion" hidden>
+					<details class="bdmm-acc" name="bdx-mm-acc-about">
+						<summary class="bdmm-group bdmm-acc__toggle">Company<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Bramidan Group</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Made in Denmark</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Quality &amp; certifications</a></li>
+				</ul>
+					</details>
+					<details class="bdmm-acc" name="bdx-mm-acc-about">
+						<summary class="bdmm-group bdmm-acc__toggle">Find us &amp; work with us<svg class="bdmm-acc__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<ul class="bdmm-links">
+					<li><a class="bdmm-link" href="javascript:void(0)">Headquarters &amp; contact</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Find an authorised partner</a></li>
+					<li><a class="bdmm-link" href="javascript:void(0)">Job &amp; career</a></li>
+				</ul>
+					</details>
+				</div>
 			</div>
 		</div>
 		<div class="bdmm-foot">
@@ -1458,7 +1630,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
            </div>
       </div>
      <div class="sp-text-box">
-          <div class="sp-main-header">48+</div>
+          <div class="sp-main-header"><span class="js-count-up" data-count-to="48">48</span>+</div>
           <div class="sp-content-text">Distributors around the world</div>
      </div>
    </div>
@@ -1471,7 +1643,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
            </div>
       </div>
      <div class="sp-text-box">
-          <div class="sp-main-header">225+</div>
+          <div class="sp-main-header"><span class="js-count-up" data-count-to="225">225</span>+</div>
           <div class="sp-content-text">Employees</div>
      </div>
    </div>
@@ -1484,7 +1656,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
            </div>
       </div>
      <div class="sp-text-box">
-          <div class="sp-main-header">150,000+</div>
+          <div class="sp-main-header"><span class="js-count-up" data-count-to="150000">150,000</span>+</div>
           <div class="sp-content-text">Machines installed</div>
      </div>
    </div>

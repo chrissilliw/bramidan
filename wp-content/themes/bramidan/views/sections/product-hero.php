@@ -140,7 +140,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                 <div class="flex flex-col lg:flex-row gap-2.5 lg:gap-3">
                     <a href="#sp-contact-on-product" class="bd-btn bd-btn--primary lg:flex-1"><?php esc_html_e('Ask for a quote', 'pigment'); ?></a>
                     <a href="<?php echo esc_url($brochure_url); ?>" class="bd-btn bd-btn--secondary lg:flex-1" target="_blank" rel="noopener">
-                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v8.25M12.75 7.5 9 11.25 5.25 7.5M3.75 15h10.5"/></svg>
+                        <?php echo bd_icon('download', ['size' => 18]); ?>
                         <?php esc_html_e('Download brochure', 'pigment'); ?>
                     </a>
                 </div>
@@ -168,7 +168,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
         <div class="flex items-center justify-between px-5 pt-3">
             <h2 id="colour-sheet-title" class="bd-h2"><?php esc_html_e('Choose colour', 'pigment'); ?></h2>
             <button type="button" class="grid place-items-center size-11 rounded-full border-[1.5px] border-border bg-white cursor-pointer js-colour-close" aria-label="<?php esc_attr_e('Close', 'pigment'); ?>">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                <?php echo bd_icon('close', ['size' => 16]); ?>
             </button>
         </div>
         <p class="m-0 px-5 pt-1 pb-2 text-[13px] leading-[1.45] text-ink-muted"><?php echo esc_html($colour_note); ?></p>

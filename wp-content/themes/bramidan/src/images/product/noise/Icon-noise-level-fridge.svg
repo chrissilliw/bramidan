@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40.83 50.61">
+  <path d="m31.17,34.42v13.46c0,1.23-1,2.22-2.22,2.22H2.72c-1.23,0-2.22-1-2.22-2.22V2.72C.5,1.5,1.5.5,2.72.5h26.22c1.23,0,2.22,1,2.22,2.22v1.58" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+  <line x1=".5" y1="16.16" x2="18.46" y2="16.16" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+  <line x1="4.38" y1="18.83" x2="4.38" y2="26.03" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+  <line x1="4.38" y1="6.29" x2="4.38" y2="13.49" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+  <g>
+    <g>
+      <line x1="31.17" y1="8.8" x2="31.17" y2="29.93" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="28.94" y1="10.91" x2="31.17" y2="13.14" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="33.4" y1="10.91" x2="31.17" y2="13.14" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="33.4" y1="27.82" x2="31.17" y2="25.59" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="28.94" y1="27.82" x2="31.17" y2="25.59" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+    </g>
+    <g>
+      <line x1="22.03" y1="14.08" x2="40.33" y2="24.65" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="22.74" y1="17.07" x2="25.79" y2="16.25" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="24.97" y1="13.2" x2="25.79" y2="16.25" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="39.62" y1="21.66" x2="36.57" y2="22.47" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="37.39" y1="25.52" x2="36.57" y2="22.47" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+    </g>
+    <g>
+      <line x1="40.32" y1="14.08" x2="22.01" y2="24.65" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="37.37" y1="13.2" x2="36.56" y2="16.25" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="39.6" y1="17.07" x2="36.56" y2="16.25" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="24.96" y1="25.52" x2="25.78" y2="22.47" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+      <line x1="22.73" y1="21.66" x2="25.78" y2="22.47" style="fill: none; stroke: #1e1e1c; stroke-linecap: round; stroke-linejoin: round;"/>
+    </g>
+  </g>
+</svg>

@@ -42,7 +42,7 @@ $benefits = [
     <ul class="[grid-area:facts] m-0 p-0 list-none grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 lg:self-center">
         <?php foreach ($facts as $i => $fact) : ?>
             <li class="flex flex-col gap-2 lg:gap-5 rounded-lg border border-border p-4 lg:p-5 <?php echo $i === count($facts) - 1 ? 'col-span-2' : ''; ?>">
-                <img src="<?php echo esc_url($icons . $fact['icon'] . '.svg'); ?>" alt="" width="28" height="28" class="hidden lg:block size-7">
+                <?php echo bd_icon($fact['icon'], ['size' => 28, 'class' => 'hidden lg:block']); // Bramidan icons ?>
                 <p class="m-0 flex flex-col gap-2 lg:gap-1.5">
                     <span class="text-[13px] lg:text-sm text-ink-muted"><?php echo esc_html($fact['label']); ?></span>
                     <span class="text-base lg:text-lg leading-[1.3] font-bold">

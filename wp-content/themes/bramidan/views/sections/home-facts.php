@@ -86,11 +86,12 @@ bd_panel_section('home-facts', __('Key figures with icons', 'pigment'), [
     ],
 ]);
 
+// Bramidan icons (bd_icon(), src/images/brand/icons/)
 $icons = [
-    'calendar' => '<svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M8 2.5v5M16 2.5v5"/><rect x="6.5" y="10" width="4" height="3"/><rect x="13.5" y="10" width="4" height="3"/><rect x="6.5" y="15.5" width="4" height="3"/><rect x="13.5" y="15.5" width="4" height="3"/></svg>',
-    'globe' => '<svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4 7.5h16M4 16.5h16"/></svg>',
-    'people' => '<svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="4.5" r="2"/><circle cx="16" cy="4.5" r="2"/><path d="M5.5 13.5V11a2.5 2.5 0 0 1 5 0v2.5M8 13.5v8M13.5 13.5V11a2.5 2.5 0 0 1 5 0v2.5M16 13.5v8"/></svg>',
-    'growth' => '<svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="15" width="3.5" height="6"/><rect x="10" y="11" width="3.5" height="10"/><rect x="16.5" y="6" width="3.5" height="15"/><path d="M2.5 18.5c6-.5 11-3.5 14.5-8.5M13.5 9.5l3.6.3.3-3.6"/></svg>',
+    'calendar' => bd_icon('calendar', ['size' => 48, 'class' => 'size-full']),
+    'globe' => bd_icon('global-network', ['size' => 48, 'class' => 'size-full']),
+    'people' => bd_icon('staff', ['size' => 48, 'class' => 'size-full']),
+    'growth' => bd_icon('machines-sold', ['size' => 48, 'class' => 'size-full']),
 ];
 
 // count: number the figure counts up to (null = no animation, e.g. a year)

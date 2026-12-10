@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="18.21mm" height="15.44mm" viewBox="0 0 51.61 43.78">
+  <g>
+    <g>
+      <line x1="35.2" y1="21.89" x2="16.33" y2="21.89" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+      <path d="M10.29,18.25l-5.47,3.16c-.37.21-.37.74,0,.95l5.47,3.16c.37.21.83-.05.83-.48v-6.32c0-.42-.46-.69-.83-.48Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+      <path d="M41.32,25.52l5.47-3.16c.37-.21.37-.74,0-.95l-5.47-3.16c-.37-.21-.83.05-.83.48v6.32c0,.42.46.69.83.48Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+    </g>
+    <g>
+      <line x1="25.8" y1="27.29" x2="25.8" y2="16.41" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+      <path d="M29.44,10.37l-3.16-5.47c-.21-.37-.74-.37-.95,0l-3.16,5.47c-.21.37.05.83.48.83h6.32c.42,0,.69-.46.48-.83Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+      <path d="M22.17,33.4l3.16,5.47c.21.37.74.37.95,0l3.16-5.47c.21-.37-.05-.83-.48-.83h-6.32c-.42,0-.69.46-.48.83Z" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+    </g>
+  </g>
+  <g>
+    <polyline points="50.61 27.78 50.61 42.78 35.61 42.78" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+    <polyline points="16 42.78 1 42.78 1 27.78" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+    <polyline points="1 16 1 1 16 1" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+    <polyline points="35.61 1 50.61 1 50.61 16" style="fill: none; stroke: #283138; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px;"/>
+  </g>
+</svg>

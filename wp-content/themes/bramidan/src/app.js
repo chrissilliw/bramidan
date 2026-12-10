@@ -13,6 +13,7 @@ import './javascripts/global/video';
 import './javascripts/global/tabs';
 import './javascripts/global/tab-scroller';
 import './javascripts/global/count-up';
+import './javascripts/global/original-sliders';
 import './javascripts/global/focus-carousel';
 import './javascripts/global/design-panel';
 import './javascripts/global/design-switch';

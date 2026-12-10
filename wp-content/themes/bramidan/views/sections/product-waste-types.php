@@ -56,7 +56,7 @@ $arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="cu
             <h2 id="waste-<?php echo esc_attr($key); ?>-title" class="bd-h2"><?php echo esc_html($type['title']); ?></h2>
             <button type="button" class="js-dialog-close grid place-items-center size-11 shrink-0 rounded-full bg-white border-[1.5px] border-border cursor-pointer
                 lg:absolute lg:z-10 lg:top-6 lg:right-6 lg:border-0 lg:shadow-[0_2px_8px_rgba(34,48,61,0.2)]" aria-label="<?php esc_attr_e('Close', 'pigment'); ?>">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                <?php echo bd_icon('close', ['size' => 16]); ?>
             </button>
         </div>
 

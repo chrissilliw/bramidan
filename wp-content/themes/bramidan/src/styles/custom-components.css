@@ -83,6 +83,7 @@
 .bd-lead {
   @apply m-0 text-lg md:text-xl leading-normal text-ink-muted;
 }
+.bd-on-dark .bd-intro,
 .bd-on-dark .bd-lead,
 .bd-on-dark .bd-text {
   @apply text-blue-25;
@@ -213,7 +214,7 @@ section.bd-bg-dark + section.bd-bg-dark {
 
 /* Design switch (views/components/design-switch.php): while a static copy is shown, lock the
    page behind it. Original: hide the design panel. Light Refresh: show only the hero options
-   it shares with Experimental (Images, Square element), on top of the frame. */
+   it shares with Experimental (Hero: Images, Square element; Mobile menu), on top of the frame. */
 body.bd-showing-original {
   overflow: hidden;
 }
@@ -225,7 +226,7 @@ body[data-bd-design="new-original"] .bd-panel-toggle,
 body[data-bd-design="new-original"] .bd-panel {
   z-index: 10002;
 }
-body[data-bd-design="new-original"] [data-panel-section]:not([data-panel-section="home-hero"]),
+body[data-bd-design="new-original"] [data-panel-section]:not([data-panel-section="home-hero"]):not([data-panel-section="mobile-menu"]),
 body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data-panel-option="home-hero__images"]):not([data-panel-option="home-hero__squares"]) {
   display: none;
 }
@@ -326,7 +327,6 @@ body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data
   flex: none;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--color-anthracite, #28313c);
   border-radius: 8px;
   transition: background-color .15s ease;
 }
@@ -372,4 +372,15 @@ body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data
 .bd-search--topbar .bd-search__field:focus-within .bd-search__icon,
 .bd-search--topbar .bd-search__field:has(.bd-search__input:not(:placeholder-shown)) .bd-search__icon {
   color: var(--color-anthracite, #28313c);
+}
+
+/* Bramidan icons printed with bd_icon() (app/Utilities/bramidan.php): the same line weight at every size.
+   Change --bd-icon-stroke on a parent for a heavier or lighter line. */
+.bd-icon {
+  flex: none;
+  overflow: visible;
+}
+.bd-icon :is(path, line, polyline, polygon, rect, circle, ellipse) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--bd-icon-stroke, 1.5px) !important;
 }

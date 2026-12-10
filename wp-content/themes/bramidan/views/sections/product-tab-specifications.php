@@ -80,7 +80,7 @@ $specs = [
     </div>
 
     <a href="https://connect.skypim.com/show?objectid=325166278&amp;template=ORG" class="bd-btn bd-btn--secondary lg:hidden" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v8.25M12.75 7.5 9 11.25 5.25 7.5M3.75 15h10.5"/></svg>
+        <?php echo bd_icon('download', ['size' => 18]); ?>
         <?php esc_html_e('Download B3 brochure', 'pigment'); ?>
     </a>
 </div>
