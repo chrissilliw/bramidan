@@ -4,6 +4,8 @@
  * Section: Start page hero (hard-coded).
  * Designs: "1d Hero – delad med bild" and "1g Hero – delad med fyra bilder" in the Bramidan design canvas,
  * switchable in the design panel (one image or four square images), plus the decorative squares on or off.
+ * Media in the design panel: the image(s), a video (poster + play) or the HubSpot form from the contact section
+ * at the bottom of the page (same component and preview, submits nothing). Light Refresh has its own copy.
  */
 
 $img = get_template_directory_uri() . '/build/images/';
@@ -19,12 +21,21 @@ $button_styles = bd_panel_button_styles();
 // Design panel options for this section
 bd_panel_section('home-hero', __('Hero', 'pigment'), [
     [
+        // Sets data-opt-media on the section; Light Refresh's hero copy (original/bramidanusa-new-original.html) reads it too
+        'key' => 'media',
+        'label' => __('Media', 'pigment'),
+        'default' => 'image',
+        'choices' => ['image' => __('Image', 'pigment'), 'video' => __('Video', 'pigment'), 'form' => __('HubSpot form', 'pigment')],
+        'mode' => 'attr',
+    ],
+    [
         'key' => 'images',
         'label' => __('Images', 'pigment'),
         'default' => 'one',
         'choices' => ['one' => __('One image', 'pigment'), 'four' => __('Four square images', 'pigment')],
         'mode' => 'variant',
         'target' => '[data-variant]',
+        'depends' => ['key' => 'media', 'values' => ['image']],
     ],
     [
         'key' => 'squares',
@@ -61,11 +72,11 @@ bd_panel_section('home-hero', __('Hero', 'pigment'), [
     ],
 ]);
 ?>
-<section <?php echo bd_panel_attrs('home-hero'); ?> class="bg-hero text-ink" aria-labelledby="home-hero-heading">
+<section <?php echo bd_panel_attrs('home-hero'); ?> class="group/hero bg-hero text-ink" aria-labelledby="home-hero-heading">
     <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-16 lg:py-20 flex flex-col lg:flex-row gap-12 lg:gap-16 lg:items-center lg:justify-between">
 
         <div class="relative flex flex-col gap-6 lg:flex-[1_1_520px] lg:max-w-[680px] min-w-0">
-            <span aria-hidden="true" class="js-hero-squares pointer-events-none absolute hidden md:block w-[112px] h-[112px] -top-[70px] right-0 lg:right-auto lg:left-[564px]">
+            <span aria-hidden="true" class="js-hero-squares pointer-events-none absolute hidden md:block w-[112px] h-[112px] -top-[70px] right-0 lg:right-auto lg:left-[564px] max-xl:group-data-[opt-media=form]/hero:left-auto max-xl:group-data-[opt-media=form]/hero:right-0">
                 <span class="absolute top-0 left-0 w-[78px] h-[78px] bg-hero-squares"></span>
                 <span class="absolute top-[78px] left-[78px] w-[34px] h-[34px] bg-hero-squares"></span>
             </span>
@@ -99,13 +110,34 @@ bd_panel_section('home-hero', __('Hero', 'pigment'), [
             alt="<?php esc_attr_e('Operator at work beside a row of yellow Bramidan balers in the factory', 'pigment'); ?>"
             width="592" height="558"
             fetchpriority="high"
-            class="block w-full lg:w-[592px] lg:flex-[0_1_592px] min-w-0 aspect-[4/3] lg:aspect-auto lg:h-[558px] object-cover object-[62%_50%] rounded-lg">
+            class="block w-full lg:w-[592px] lg:flex-[0_1_592px] min-w-0 aspect-[4/3] lg:aspect-auto lg:h-[558px] object-cover object-[62%_50%] rounded-lg group-data-[opt-media=video]/hero:hidden group-data-[opt-media=form]/hero:hidden">
 
         <?php // 1g: four images in 1:1 format, two by two ?>
-        <ul data-variant="four" class="m-0 p-0 list-none grid grid-cols-2 gap-3 md:gap-6 w-full lg:w-[592px] lg:flex-[0_1_592px] min-w-0" hidden>
+        <ul data-variant="four" class="m-0 p-0 list-none grid grid-cols-2 gap-3 md:gap-6 w-full lg:w-[592px] lg:flex-[0_1_592px] min-w-0 group-data-[opt-media=video]/hero:hidden group-data-[opt-media=form]/hero:hidden" hidden>
             <?php foreach ($quad_images as $image) : ?>
                 <li><img src="<?php echo esc_url($image['src']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" width="284" height="284" loading="lazy" class="block w-full aspect-square object-cover <?php echo esc_attr($image['pos']); ?> rounded-lg"></li>
             <?php endforeach; ?>
         </ul>
+
+        <?php // Media: video. Placeholder film (BRA-IN) until the client sends a hero video ?>
+        <div class="hidden group-data-[opt-media=video]/hero:block w-full lg:w-[592px] lg:flex-[0_1_592px] min-w-0">
+            <?php get_template_part('views/components/bramidan/video-player', null, [
+                'poster_src' => $hero_image,
+                'url' => 'https://www.youtube.com/watch?v=B-dbGHHhVqE',
+                'label' => __('Play video: What is BRA-IN?', 'pigment'),
+                'styles' => 'aspect-[5/4]',
+                'circle' => true,
+            ]); ?>
+        </div>
+
+        <?php
+        // Media: the contact section's HubSpot form (same component and preview, submits nothing) in the dark blue card.
+        // As wide as the contact form at every width: that one shares its row with text (flex 520px + 440px, 72px gap).
+        ?>
+        <div class="hidden group-data-[opt-media=form]/hero:block w-full lg:flex-[0_0_calc((100%-72px-960px)/2+440px)] min-w-0">
+            <?php get_template_part('views/components/bramidan/hubspot-form', null, [
+                'heading' => __('Tell us what you need', 'pigment'),
+            ]); ?>
+        </div>
     </div>
 </section>

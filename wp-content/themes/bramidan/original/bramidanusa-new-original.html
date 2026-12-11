@@ -146,6 +146,21 @@ img#wpstats{display:none}
   .bdx-hero__quad img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:8px; }
   @media (max-width: 1023px) { .bdx-hero__quad { width:100%; flex:none; } }
   @media (max-width: 767px) { .bdx-hero__quad { gap:12px; } }
+  /* Media toggle (Design panel → Hero → Media, sets data-opt-media): image(s), video or HubSpot form */
+  .bdx-hero__video, .bdx-hero__form { display:none; }
+  .bdx-hero[data-opt-media="video"] .bdx-hero__image, .bdx-hero[data-opt-media="video"] .bdx-hero__quad,
+  .bdx-hero[data-opt-media="form"] .bdx-hero__image, .bdx-hero[data-opt-media="form"] .bdx-hero__quad { display:none !important; }
+  .bdx-hero[data-opt-media="video"] .bdx-hero__video { display:block; }
+  .bdx-hero[data-opt-media="form"] .bdx-hero__form { display:block; }
+  .bdx-hero__video { position:relative; flex:0 1 592px; width:592px; min-width:0; aspect-ratio:5/4; align-self:center; border-radius:8px; overflow:hidden; background:#28313c; }
+  .bdx-hero__video img { display:block; width:100%; height:100%; object-fit:cover; object-position:62% 50%; }
+  .bdx-hero__play { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:88px; height:88px; margin:-44px 0 0 -44px; padding:0 0 0 6px; border:0; border-radius:50%; background:#f09f1a; color:#28313c; cursor:pointer; box-shadow:0 8px 24px rgb(40 49 60 / .25); transition:transform .2s ease; }
+  .bdx-hero__play:hover { transform:scale(1.08); }
+  .bdx-hero__play:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .bdx-hero__form { flex:0 1 622px; width:622px; min-width:0; box-sizing:border-box; padding:44px 44px 56px; border-radius:8px; background:#22303d; color:#fff; }
+  .bdx-hero__form p { font-family:inherit !important; }
+  @media (max-width: 1023px) { .bdx-hero__video, .bdx-hero__form { width:100%; flex:none; } }
+  @media (max-width: 767px) { .bdx-hero__form { padding:32px 20px 40px; } .bdx-hero__form form > div:first-of-type { grid-template-columns:1fr !important; } }
   .bdx-hero__image { display:block; flex:0 1 592px; width:592px; height:558px; min-width:0; object-fit:cover; object-position:62% 50%; border-radius:8px; }
   @media (max-width: 1279px) { .bdx-hero h1.bdx-hero__title { white-space:normal; } .bdx-hero__squares { left:auto; right:0; } }
   @media (max-width: 1023px) {
@@ -162,6 +177,13 @@ img#wpstats{display:none}
      Headings: same scale as the product page (theme .bd-h1–.bd-h4, .bd-card-title), desktop/below 1024px:
      H1 48/32, H2 32/26, H3 22/19, card titles (H3 in a card) 18/16 */
   .entry-content h1, .entry-content h2, .entry-content h3 { font-family:"Epilogue",system-ui,sans-serif !important; }
+  /* Left-aligned section text (heading + intro above full-width card rows) is at most 65% of the content width.
+     From tablet up; on phones it uses the whole width. Text + image sections are already in half a row. */
+  @media (min-width: 768px) { .entry-content .sp-loop-1 > .sp-text-container > .sp-text-box { max-width:65% !important; margin-left:0 !important; margin-right:auto !important; } }
+  /* Bramidan Certify (dark section): outline button, transparent with white text and border (same size: padding less the border) */
+  #news-certify-frontpage a.sp-buttonlink-orange { background:transparent !important; color:#fff !important; border:1px solid #fff !important; padding:13px 14px 9px !important; transition:background-color .15s ease, color .15s ease; }
+  #news-certify-frontpage a.sp-buttonlink-orange:hover, #news-certify-frontpage a.sp-buttonlink-orange:focus-visible { background:#fff !important; color:#22303d !important; }
+  #news-certify-frontpage a.sp-buttonlink-orange:focus-visible { outline:2px solid #f09f1a; outline-offset:3px; }
   .entry-content h1:not(.bdx-hero__title) { font-family:"Epilogue",system-ui,sans-serif !important; font-size:48px !important; line-height:1.05 !important; font-weight:800 !important; font-style:italic !important; text-transform:uppercase !important; margin:0 0 24px !important; }
   .entry-content h2 { font-size:32px !important; line-height:1.15 !important; font-weight:700 !important; letter-spacing:-.01em !important; margin:0 0 16px !important; }
   .entry-content h3 { font-size:22px !important; line-height:1.25 !important; font-weight:700 !important; letter-spacing:0 !important; margin:0 0 10px !important; }
@@ -588,10 +610,10 @@ html:not([lang="pl-PL"]) #masthead.bdx-header .bdx-loc__site--pl { display: none
 #masthead.bdx-header .bdx-nav__inner { display: flex; align-items: center; gap: 32px; min-height: 76px; }
 @media (min-width: 1024px) { #masthead.bdx-header .bdx-nav__inner { gap: 40px; } }
 #masthead.bdx-header .bdx-logo { display: inline-flex; align-items: center; flex: none; }
-#masthead.bdx-header .bdx-logo img { display: block; height: 40px; width: auto; max-width: none; }
+#masthead.bdx-header .bdx-logo img { display: block; height: 28px; width: auto; max-width: none; }
 /* Mobile: 64px high with the line, logo 40px, as the open mobile menu's top bar */
 @media (max-width: 1023px) { #masthead.bdx-header .bdx-nav__inner { min-height: 62.5px; } }
-@media (min-width: 1024px) { #masthead.bdx-header .bdx-logo img { height: 54px; } }
+@media (min-width: 1024px) { #masthead.bdx-header .bdx-logo img { height: 38px; } }
 #masthead.bdx-header .bdx-actions { display: flex; align-items: center; gap: 15px; margin-left: auto; }
 #masthead.bdx-header .bdx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #masthead.bdx-header .bdx-search { position: relative; flex: none; width: 42px; height: 42px; margin: 0; }
@@ -827,7 +849,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 #masthead.bdx-header #bdx-mm-v-about:checked ~ .bdmm-content .bdx-mm-view-about { display: block; }
 #masthead.bdx-header .bdx-mm label { margin: 0; font: inherit; }
 #masthead.bdx-header .bdx-mm label.bdmm-row { font: 600 20px/1.2 'Epilogue', system-ui, sans-serif; color: #22303d; }
-#masthead.bdx-header .bdx-mm-logo img { display: block; height: 40px; width: auto; max-width: none; }
+#masthead.bdx-header .bdx-mm-logo img { display: block; height: 28px; width: auto; max-width: none; }
 #masthead.bdx-header .bdx-mm img { max-width: none; }
 #masthead.bdx-header .bdx-mm p { margin: 0; }
 #masthead.bdx-header .bdmm-small a, #masthead.bdx-header .bdmm-link { text-decoration: none; }
@@ -933,7 +955,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 	</div>
 	<nav id="site-navigation" class="bdx-nav" aria-label="Main">
 		<div class="bdx-container bdx-nav__inner">
-			<a href="javascript:void(0)" class="bdx-logo" aria-label="Bramidan"><img src="/wp-content/themes/bramidan/build/images/brand/bramidan-logo-tagline-grey.svg" alt="Bramidan" width="782" height="225"></a>
+			<a href="javascript:void(0)" class="bdx-logo" aria-label="Bramidan"><img src="/wp-content/themes/bramidan/build/images/brand/bramidan-logo-r-mark.svg" alt="Bramidan" width="782" height="158"></a>
 			<div class="bdm js-mega-menu">
     <ul class="bdm-bar">
                     <li class="bdm-item">
@@ -1163,7 +1185,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 		<input type="radio" name="bdx-mm-view" id="bdx-mm-v-insights" class="bdx-mm-input">
 		<input type="radio" name="bdx-mm-view" id="bdx-mm-v-about" class="bdx-mm-input">
 		<div class="bdmm-top">
-			<a href="javascript:void(0)" class="bdx-mm-logo" aria-label="Bramidan"><img src="/wp-content/themes/bramidan/build/images/brand/bramidan-logo-tagline.svg" alt="Bramidan" width="782" height="225"></a>
+			<a href="javascript:void(0)" class="bdx-mm-logo" aria-label="Bramidan"><img src="/wp-content/themes/bramidan/build/images/brand/bramidan-logo-r-mark.svg" alt="Bramidan" width="782" height="158"></a>
 			<div class="bdmm-top__actions">
 				<a href="javascript:void(0)" class="bdmm-icon" aria-label="Shop"><img src="/wp-content/themes/bramidan/build/images/brand/icon-cart.svg" alt="" width="24" height="18"></a>
 				<span class="bdmm-site"><img src="/wp-content/themes/bramidan/build/images/brand/icon-globe.svg" alt="" width="16" height="16">GLOBAL</span>
@@ -1488,6 +1510,32 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
       <li><img src="/wp-content/themes/bramidan/build/images/cards/horizontal-balers.jpg" alt="Blue Bramidan horizontal baler in a warehouse" width="284" height="284" loading="lazy" style="object-position:50% 50%"></li>
       <li><img src="/wp-content/themes/bramidan/build/images/cards/compactors.jpg" alt="Bramidan compactor outside a building" width="284" height="284" loading="lazy" style="object-position:50% 50%"></li>
     </ul>
+    <!-- Media: video. Poster + play button; the video opens in a pop-up on the main page (original-video.js), as this page runs no scripts. Placeholder film until the client supplies a hero video. -->
+    <div class="bdx-hero__video">
+      <img src="/wp-content/themes/bramidan/build/images/home-hero.jpg" alt="" width="592" height="558" loading="lazy">
+      <button type="button" class="bdx-hero__play" data-bd-video="B-dbGHHhVqE" aria-label="Play video: Get your machine a BRA-IN"><svg width="28" height="32" viewBox="0 0 43.9 49.61" aria-hidden="true"><path d="M42.13,21.74L5.3.48C2.94-.88,0,.82,0,3.54v42.53c0,2.72,2.94,4.42,5.3,3.06l36.83-21.27c2.35-1.36,2.35-4.76,0-6.12Z" fill="currentColor"/></svg></button>
+    </div>
+    <!-- Media: HubSpot form. Copy of the contact form at the bottom of this page (same dark card, static stand-in: submits nothing). -->
+    <div class="bdx-hero__form">
+<form onsubmit="return false" style="display:flex;flex-direction:column;gap:20px;color:#fff;font-family:inherit" aria-label="Contact form in the hero (static copy)">
+  <p style="margin:0 0 6px;font-size:18px;line-height:1.4;color:#fff">Please fill out your information below, and we'll get back to you.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 30px">
+    <label style="display:block;min-width:0"><input type="text" placeholder="Company*" aria-label="Company" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b"></label>
+    <label style="display:block;min-width:0"><input type="text" placeholder="Zip code*" aria-label="Zip code" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b"></label>
+    <label style="display:block;min-width:0"><input type="text" placeholder="First name*" aria-label="First name" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b"></label>
+    <label style="display:block;min-width:0"><input type="text" placeholder="Last name*" aria-label="Last name" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b"></label>
+    <label style="display:block;min-width:0"><input type="email" placeholder="Email*" aria-label="Email" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b"></label>
+    <div style="display:flex;min-width:0">
+      <span style="flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:1px solid #c5d3df;border-right:0;border-radius:4px 0 0 4px;background:#eef4f9;font-size:13px;color:#33475b">&#127482;&#127480; &#9662;</span>
+      <input type="tel" value="+1" aria-label="Phone number" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b;border-radius:0 4px 4px 0">
+    </div>
+  </div>
+  <textarea placeholder="Message" aria-label="Message" style="width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #c5d3df;border-radius:4px;background:#eef4f9;font:14px/1.2 inherit;color:#33475b;height:72px;padding:10px 12px;resize:vertical"></textarea>
+  <p style="margin:0;font-size:13px;line-height:1.5;color:#fff">We'll store and process this information to provide you our products and services. You may opt out of this at any time.</p>
+  <p style="margin:0;font-size:13px;line-height:1.5;color:#fff">By submitting this form, you agree to Bramidan's <a href="javascript:void(0)" style="color:#e3383d;text-decoration:underline">privacy policy</a>.*</p>
+  <div style="display:flex;justify-content:center;margin-top:24px"><button type="button" style="min-width:120px;height:40px;padding:0 28px;border:0;border-radius:4px;background:#f0a11f;color:#1d242d;font:700 15px/1 inherit;cursor:default">Submit</button></div>
+</form>
+    </div>
   </div>
 </section>
 
@@ -1557,7 +1605,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
                 <div class="sp-text-box">
                     <div class="sp-pre-header">Bramidan Certify</div>
                     <h2 class="sp-main-header">New: Online operator training for your balers</h2>
-                    <div class="sp-content-text"><p>Bramidan Certify is a new digital solution that makes it easier than ever to manage operator training for balers. Structure, document and keep track of training across sites online – from onboarding new operators to maintaining up-to-date records. </p><p>Get a clear overview of who has been trained, what they have been trained in and when, so you can reduce errors during operation and demonstrate compliance with confidence.</p><p>&nbsp;</p></div>
+                    <div class="sp-content-text"><p>Bramidan Certify is a new digital solution that makes it easier than ever to manage operator training for balers. Structure, document and keep track of training across sites online – from onboarding new operators to maintaining up-to-date records. </p><p>Get a clear overview of who has been trained, what they have been trained in and when, so you can reduce errors during operation and demonstrate compliance with confidence.</p></div>
                     <div class="sp-linkbox sp">
                         <div class="sp-linkitem"><a href="#" class="sp-buttonlink-orange" data-original-href="/certify/">Explore Bramidan Certify</a></div>
                     </div>
@@ -1837,7 +1885,7 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
 
      <div class="sp-breaker  sp-f2f2f2">
         <!--  START PRODUCT PAGE SKABELON   -->
-        <div id="homepage-our-customers" class="sp-loop-1 sp-effect-image sp-square sp-no-bgcolor sp-col-4 swipe sp-border-1 sp-swipe-only-mobile" data-objectid="481595145">
+        <div id="homepage-our-customers" class="sp-loop-1 sp-effect-image sp-square sp-no-bgcolor sp-col-4 swipe sp-border-1" data-objectid="481595145">
             <div class="sp-text-container">
                 <div class="sp-text-box">
                     <h2 class="sp-main-header">Read About Our Customers </h2>
@@ -1845,39 +1893,98 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
                 </div>
             </div>
             <div class="swipe-wrapper" style="position:relative;"><div class="sp-repeater">
-                 
- 
- 
- 
+   <!-- Cards from bramidan.com → Read about our customers (Dec 2026). Seven cards: a slider on every screen size, as Find Waste Compaction Equipment for Your Industry -->
    <div class="sp-repeater-item">
       <div class="sp-image-container">
-       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="/references/deloitte/">
-        <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/Deloitte_CaseCaro02_99_GB_foto-800x450.webp" alt="Deloitte office" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/Deloitte_CaseCaro02_99_GB_foto-800x450.webp"></a>
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/tl-byg/">
+        <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/11/web-case-tl-byg-man-with-red-baler-800x600.webp" alt="Man next to a red Bramidan baler" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/11/web-case-tl-byg-man-with-red-baler-800x600.webp"></a>
        </div>
        <div class="sp-logo-content">
-           <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/deloitte_logolight_01_GB.svg" alt="GB.svg" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/deloitte_logolight_01_GB.svg">
+           <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/11/TL-Byg_logolight_01_GB-1.svg" alt="TL Byg logo" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/11/TL-Byg_logolight_01_GB-1.svg">
        </div> 
       </div>
      <div class="sp-text-box">
-          <div class="sp-pre-header">DELOITTE</div>
-          <h3 class="sp-main-header"> Deloitte Reduces Waste Pick-Ups With X10 HD Baler</h3>
-           <div class="sp-intro">Deloitte, an international auditing firm, replaces two 290-gallon waste containers with a single X10 HD baler. Waste pick-ups plummet to once every six weeks.</div>
+          <div class="sp-pre-header">TL-BYG</div>
+          <h3 class="sp-main-header">From Rental to Own: Balers Aligned With Brand and Waste Requirements</h3>
+           <div class="sp-intro">Custom-colored balers for cardboard and plastic helped TL Byg streamline sorting and meet new waste regulations – while keeping daily workflows simple.</div>
 <div class="sp-linkbox">
 <div class="sp-linkitem">
-<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="/references/deloitte/">Read the Deloitte case</a>
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/tl-byg/">Read the TL Byg case</a>
 </div>
 </div>
      </div>
    </div>
- 
- 
+
    <div class="sp-repeater-item">
       <div class="sp-image-container">
-       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="/references/salling-group/">
-        <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/09/web-case-salling-group-800x450.webp" alt="web-case-salling-group.jpg" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/09/web-case-salling-group-800x450.webp"></a>
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/sauer-danfoss/">
+        <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2026/12/web-danfoss-1254x836px-800x550.webp" alt="Front view of Danfoss office building with logo on facade" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2026/12/web-danfoss-1254x836px-800x550.webp"></a>
        </div>
        <div class="sp-logo-content">
-           <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/09/Salling-Group_logolight_01_GB.svg" alt="GB.svg" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/09/Salling-Group_logolight_01_GB.svg">
+           <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/sauer_logolight_01_GB.svg" alt="Sauer-Danfoss logo" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/sauer_logolight_01_GB.svg">
+       </div> 
+      </div>
+     <div class="sp-text-box">
+          <div class="sp-pre-header">SAUER-DANFOSS</div>
+          <h3 class="sp-main-header">Production Optimized With 10 Bramidan Balers</h3>
+           <div class="sp-intro">Danish hydraulics manufacturer Sauer-Danfoss saw a notable production boost after installing 10 balers from Bramidan.</div>
+<div class="sp-linkbox">
+<div class="sp-linkitem">
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/sauer-danfoss/">Read the Sauer-Danfoss case</a>
+</div>
+</div>
+     </div>
+   </div>
+
+   <div class="sp-repeater-item">
+      <div class="sp-image-container">
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/leader-price/">
+        <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/Leader-Price_CaseImage1_10_GB_catalog-800x516.webp" alt="Leader Price store with parked cars in front" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/Leader-Price_CaseImage1_10_GB_catalog-800x516.webp"></a>
+       </div>
+       <div class="sp-logo-content">
+           <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/leader_logolight_01_GB.svg" alt="Leader Price logo" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/leader_logolight_01_GB.svg">
+       </div> 
+      </div>
+     <div class="sp-text-box">
+          <div class="sp-pre-header">LEADER PRICE</div>
+          <h3 class="sp-main-header">Leader Price Saves 30% on Their Waste Bill</h3>
+           <div class="sp-intro">By choosing balers B20 and X25 HD for their warehouse, Leader Price reduced their expenses on waste handling equipment by 30%.</div>
+<div class="sp-linkbox">
+<div class="sp-linkitem">
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/leader-price/">Read the Leader Price case</a>
+</div>
+</div>
+     </div>
+   </div>
+
+   <div class="sp-repeater-item">
+      <div class="sp-image-container">
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/deloitte/">
+        <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/Deloitte_CaseCaro02_99_GB_foto-800x450.webp" alt="Deloitte office" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/Deloitte_CaseCaro02_99_GB_foto-800x450.webp"></a>
+       </div>
+       <div class="sp-logo-content">
+           <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/deloitte_logolight_01_GB.svg" alt="Deloitte logo" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/deloitte_logolight_01_GB.svg">
+       </div> 
+      </div>
+     <div class="sp-text-box">
+          <div class="sp-pre-header">DELOITTE</div>
+          <h3 class="sp-main-header">Deloitte Reduces Waste Pick-Ups With X10 HD Baler</h3>
+           <div class="sp-intro">Deloitte, an international auditing firm, replaces two 290-gallon waste containers with a single X10 HD baler. Waste pick-ups plummet to once every six weeks.</div>
+<div class="sp-linkbox">
+<div class="sp-linkitem">
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/deloitte/">Read the Deloitte case</a>
+</div>
+</div>
+     </div>
+   </div>
+
+   <div class="sp-repeater-item">
+      <div class="sp-image-container">
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/salling-group/">
+        <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/09/web-case-salling-group-800x450.webp" alt="Salling Group store" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/09/web-case-salling-group-800x450.webp"></a>
+       </div>
+       <div class="sp-logo-content">
+           <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/09/Salling-Group_logolight_01_GB.svg" alt="Salling Group logo" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/09/Salling-Group_logolight_01_GB.svg">
        </div> 
       </div>
      <div class="sp-text-box">
@@ -1886,35 +1993,54 @@ body:has(#bdx-mm-open:checked) { overflow: hidden; }
            <div class="sp-intro">With real-time data on fill levels, BRA-IN Optimize helped Salling Group cut costs, optimize emptying, and reduce CO₂. What started as a pilot quickly became a full rollout.</div>
 <div class="sp-linkbox">
 <div class="sp-linkitem">
-<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="/references/salling-group/">Read the Salling Group case</a>
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/salling-group/">Read the Salling Group case</a>
 </div>
 </div>
      </div>
    </div>
- 
- 
- 
+
    <div class="sp-repeater-item">
       <div class="sp-image-container">
-       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="/references/nitta/">
-        <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/web-case-facotry-worker-smiling-iStock-1281934952-2121x1414px-800x533.webp" alt="Facotry worker smiling" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/web-case-facotry-worker-smiling-iStock-1281934952-2121x1414px-800x533.webp"></a>
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/obi/">
+        <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/OBI_CaseImage1_10_GB_catalog-800x516.webp" alt="OBI DIY store" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/OBI_CaseImage1_10_GB_catalog-800x516.webp"></a>
        </div>
        <div class="sp-logo-content">
-           <img decoding="async" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/nitta_logolight_01_GB.svg" alt="GB.svg" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/nitta_logolight_01_GB.svg">
+           <img decoding="async" loading="lazy" src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/obi_logolight_01_GB.svg" alt="OBI logo" class="sp-image  lazyload-observe" data-src="https://www.bramidan.com/wp-content/uploads/sites/3/2025/03/obi_logolight_01_GB.svg">
+       </div> 
+      </div>
+     <div class="sp-text-box">
+          <div class="sp-pre-header">OBI</div>
+          <h3 class="sp-main-header">OBI Improves Waste Handling With a More Efficient Baling Solution</h3>
+           <div class="sp-intro">Instead of spending time and money on the disposal of loose waste, the Hungarian DIY store OBI chose a Bramidan X30 baler and has now made storage and collection easier.</div>
+<div class="sp-linkbox">
+<div class="sp-linkitem">
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/obi/">Read the OBI case</a>
+</div>
+</div>
+     </div>
+   </div>
+
+   <div class="sp-repeater-item">
+      <div class="sp-image-container">
+       <div class="sp-image-content"><a href="#" class="sp-imagelink" data-original-href="https://www.bramidan.com/references/nitta/">
+        <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/web-case-facotry-worker-smiling-iStock-1281934952-2121x1414px-800x533.webp" alt="Factory worker smiling" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/web-case-facotry-worker-smiling-iStock-1281934952-2121x1414px-800x533.webp"></a>
+       </div>
+       <div class="sp-logo-content">
+           <img decoding="async" loading="lazy" src="https://www.bramidanusa.com/wp-content/uploads/2025/03/nitta_logolight_01_GB.svg" alt="Nitta logo" class="sp-image  lazyload-observe" data-src="https://www.bramidanusa.com/wp-content/uploads/2025/03/nitta_logolight_01_GB.svg">
        </div> 
       </div>
      <div class="sp-text-box">
           <div class="sp-pre-header">NITTA</div>
-          <h3 class="sp-main-header"> Nitta Overcomes PVC Dust in the Factory With B5 Wide Baler</h3>
+          <h3 class="sp-main-header">Nitta Overcomes PVC Dust in the Factory With B5 Wide Baler</h3>
            <div class="sp-intro">Recycling large bags of PVC powder creates a lot of dust – a stressful task for employees. A B5 Wide baler compresses the bags into dust-free 225 lbs bales.</div>
 <div class="sp-linkbox">
 <div class="sp-linkitem">
-<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="/references/nitta/">Read the Nitta case</a>
+<a class="sp-buttonlink-1" href="javascript:void(0)" data-original-href="https://www.bramidan.com/references/nitta/">Read the Nitta case</a>
 </div>
 </div>
      </div>
    </div>
- 
+
             </div><div class="sp-swipe-left-arrow" style="position:absolute;top:50%;transform:translateY(-50%);cursor:pointer;"></div><div class="sp-swipe-right-arrow" style="position:absolute;top:50%;transform:translateY(-50%);cursor:pointer;"></div><div class="sp-swipe-dots desktop-only"><span class="sp-swipe-dot active" style="cursor: pointer; display: inline-block; margin: 0px 5px;"></span></div></div>
         </div>
     </div>

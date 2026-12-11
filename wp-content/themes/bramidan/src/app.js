@@ -16,6 +16,7 @@ import './javascripts/global/count-up';
 import './javascripts/global/original-sliders';
 import './javascripts/global/original-location';
 import './javascripts/global/original-links';
+import './javascripts/global/original-video';
 import './javascripts/global/focus-carousel';
 import './javascripts/global/design-panel';
 import './javascripts/global/design-switch';

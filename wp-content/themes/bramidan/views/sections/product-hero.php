@@ -24,7 +24,7 @@ bd_panel_section('product-hero', __('Product hero', 'pigment'), [
         'key' => 'wastechips',
         'label' => __('Waste types: buttons', 'pigment'),
         'default' => 'buttons',
-        'choices' => ['buttons' => __('Buttons', 'pigment'), 'links' => __('Links', 'pigment')],
+        'choices' => ['buttons' => __('Buttons', 'pigment'), 'links' => __('Links', 'pigment'), 'pills' => __('Pills, as in the pop-up', 'pigment')],
         'mode' => 'attr',
     ],
     [
@@ -43,6 +43,9 @@ $gallery = [
     ['file' => 'colours/b3-ral-1007-1.webp', 'colour' => 1, 'w' => 1000, 'h' => 1000, 'alt' => __('Bramidan B3 baler, front view', 'pigment')],
     ['file' => 'colours/b3-ral-1007-2.webp', 'colour' => 2, 'w' => 1000, 'h' => 1000, 'alt' => __('Bramidan B3 baler seen from the side', 'pigment')],
     ['file' => 'VG-B3_Image3.webp', 'w' => 1000, 'h' => 1000, 'alt' => __('Close-up of the B3 control panel with auto lock', 'pigment')],
+    ['file' => 'VG-B3_detail-door-hinge.webp', 'w' => 1000, 'h' => 1000, 'alt' => __('Close-up of the B3 door hinge and frame', 'pigment')],
+    ['file' => 'VG-B3_detail-anchoring-foot.webp', 'w' => 547, 'h' => 547, 'alt' => __('B3 foot bolted to the floor', 'pigment')],
+    ['file' => 'VG-B3_Optimage01_10_GB_BRA-IN.webp', 'w' => 1000, 'h' => 1000, 'alt' => __('BRA-IN app on a phone and tablet, connected to Bramidan balers', 'pigment')],
 ];
 
 // RAL 1007 is standard; the rest are available at an extra cost
@@ -73,10 +76,14 @@ $waste_types = [
     ['key' => 'tin-cans', 'label' => __('Tin cans', 'pigment'), 'extra' => true],
 ];
 
-// Chip look shared by the buttons (with pop-up) and the plain chips (extra types)
+// Chip look shared by the buttons (with pop-up) and the plain chips (extra types).
+// Pills: the look of the "What you can bale" chips in the waste type pop-up (no icon, smaller); white on the
+// beige waste box, beige when the box has no background.
 $chip = 'inline-flex items-center gap-2 min-h-10 rounded-full bg-white px-3.5 py-2 text-sm font-semibold leading-none text-ink
     group-data-[opt-wastebox=plain]/phero:border group-data-[opt-wastebox=plain]/phero:border-border
-    group-data-[opt-wastechips=links]/phero:min-h-0 group-data-[opt-wastechips=links]/phero:rounded-none group-data-[opt-wastechips=links]/phero:border-0 group-data-[opt-wastechips=links]/phero:bg-transparent group-data-[opt-wastechips=links]/phero:px-0 group-data-[opt-wastechips=links]/phero:py-1';
+    group-data-[opt-wastechips=links]/phero:min-h-0 group-data-[opt-wastechips=links]/phero:rounded-none group-data-[opt-wastechips=links]/phero:border-0 group-data-[opt-wastechips=links]/phero:bg-transparent group-data-[opt-wastechips=links]/phero:px-0 group-data-[opt-wastechips=links]/phero:py-1
+    group-data-[opt-wastechips=pills]/phero:min-h-0 group-data-[opt-wastechips=pills]/phero:border-0! group-data-[opt-wastechips=pills]/phero:px-3 group-data-[opt-wastechips=pills]/phero:py-[7px] lg:group-data-[opt-wastechips=pills]/phero:px-3.5 lg:group-data-[opt-wastechips=pills]/phero:py-2
+    group-data-[opt-wastebox=plain]/phero:group-data-[opt-wastechips=pills]/phero:bg-surface';
 $chip_button = 'group/chip cursor-pointer hover:bg-anthracite hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-waste-type
     group-data-[opt-wastechips=links]/phero:underline group-data-[opt-wastechips=links]/phero:underline-offset-4 group-data-[opt-wastechips=links]/phero:decoration-ink/30 group-data-[opt-wastechips=links]/phero:hover:bg-transparent group-data-[opt-wastechips=links]/phero:hover:text-ink group-data-[opt-wastechips=links]/phero:hover:decoration-ink';
 
@@ -115,10 +122,11 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
         <div class="[grid-area:gallery] min-w-0 flex flex-col gap-5 js-product-gallery">
             <div class="flex gap-3">
                 <div class="relative hidden lg:block w-[88px] shrink-0">
-                    <ul class="absolute inset-0 m-0 p-0 list-none flex flex-col gap-3 overflow-y-auto [scrollbar-width:none] js-gallery-thumbs">
+                    <?php // At most five thumbnails in view, together as high as the main image; more scroll, and product.js keeps the current one in view ?>
+                    <ul class="absolute inset-0 m-0 p-0 list-none flex flex-col gap-3 overflow-y-auto overscroll-contain [scrollbar-width:none] js-gallery-thumbs">
                         <?php foreach ($gallery as $i => $image) : ?>
-                            <li class="shrink-0">
-                                <button type="button" class="block size-[88px] overflow-hidden rounded-md border border-border bg-surface cursor-pointer aria-[current=true]:border-2 aria-[current=true]:border-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-gallery-thumb"
+                            <li class="shrink-0 h-[calc((100%-3rem)/5)] flex justify-center">
+                                <button type="button" class="block h-full aspect-square max-w-full overflow-hidden rounded-md border border-border bg-surface cursor-pointer aria-[current=true]:border-2 aria-[current=true]:border-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-gallery-thumb"
                                     <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>
                                     aria-label="<?php echo esc_attr(sprintf(__('Show image %1$d of %2$d', 'pigment'), $i + 1, count($gallery))); ?>">
                                     <img src="<?php echo esc_url($img . $image['file']); ?>" alt="" width="88" height="88" loading="lazy" class="size-full <?php echo empty($image['colour']) ? 'object-cover' : 'object-contain p-1 js-colour-image'; ?>" <?php echo empty($image['colour']) ? '' : 'data-colour-image="' . (int) $image['colour'] . '"'; ?>>
@@ -160,7 +168,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
             <!-- Colour (desktop): note, swatches, selected name -->
             <div class="hidden lg:flex flex-col gap-3 ml-[100px] js-colour-picker">
                 <p class="m-0 text-[13px] leading-[1.45] text-ink-muted max-w-[440px] line-clamp-2"><?php echo esc_html($colour_note); ?></p>
-                <div class="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="<?php esc_attr_e('Colour', 'pigment'); ?>">
+                <div class="flex flex-wrap items-center gap-[.22rem]" role="radiogroup" aria-label="<?php esc_attr_e('Colour', 'pigment'); ?>">
                     <?php foreach ($colours as $i => $colour) : ?>
                         <button type="button" role="radio" aria-checked="<?php echo $i === 0 ? 'true' : 'false'; ?>"
                             class="grid place-items-center size-8 rounded-full border-2 border-transparent cursor-pointer aria-checked:border-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-colour"
@@ -199,14 +207,14 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                         <?php if (empty($type['extra'])) : ?>
                             <li>
                                 <button type="button" class="<?php echo esc_attr($chip . ' ' . $chip_button); ?>" data-waste="<?php echo esc_attr($type['key']); ?>">
-                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px] group-hover/chip:invert group-data-[opt-wastechips=links]/phero:group-hover/chip:invert-0">
+                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px] group-hover/chip:invert group-data-[opt-wastechips=links]/phero:group-hover/chip:invert-0 group-data-[opt-wastechips=pills]/phero:hidden">
                                     <?php echo esc_html($type['label']); ?>
                                 </button>
                             </li>
                         <?php else : ?>
                             <li class="hidden group-data-[opt-wastecount=all]/phero:list-item">
                                 <span class="<?php echo esc_attr($chip); ?>">
-                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px]">
+                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px] group-data-[opt-wastechips=pills]/phero:hidden">
                                     <?php echo esc_html($type['label']); ?>
                                 </span>
                             </li>

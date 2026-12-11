@@ -22,9 +22,9 @@ $sources = [
     'original' => add_query_arg(['bd-original' => 1, 'v' => 2], home_url('/')),
     'new-original' => add_query_arg(['bd-original' => 'new', 'v' => 1], home_url('/')),
 ];
-// Hidden while the design is presented to the client (Dec 2026): the Experimental tab is left out and the
-// page opens on Light Refresh. Set to true to bring the tab back.
-$show_experimental = false;
+// The Experimental tab was hidden while the design was presented to the client (Dec 2026). Set to false to
+// hide it again: the page then opens on Light Refresh.
+$show_experimental = true;
 $tab = 'js-design-switch-tab relative h-8 px-4 rounded-md border-0 text-sm font-bold cursor-pointer transition-colors bg-transparent text-white/75 hover:text-white aria-selected:bg-white aria-selected:text-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
 ?>
 <div class="bd-design-switch js-design-switch fixed inset-x-0 top-0 z-[10001] h-11 bg-[#1d242d] text-white flex items-center justify-center gap-4 px-4 shadow-[0_1px_0_rgba(255,255,255,.08)]">
@@ -41,3 +41,16 @@ $tab = 'js-design-switch-tab relative h-8 px-4 rounded-md border-0 text-sm font-
 <iframe id="bd-original-frame" class="js-design-original fixed inset-x-0 bottom-0 top-11 z-[10000] w-full h-[calc(100vh-2.75rem)] border-0 bg-white"
     title="<?php esc_attr_e('Start page design for comparison', 'pigment'); ?>" role="tabpanel"
     sandbox="allow-same-origin" hidden></iframe>
+<!-- Video pop-up for the Light Refresh frame: the frame can't run a video player (no scripts), so a play button
+     with data-bd-video there opens the video here (src/javascripts/global/original-video.js). -->
+<dialog class="js-original-video bd-dialog bd-dialog--modal-lg p-0 bg-anthracite text-white
+    m-0 mt-auto w-full max-w-none overflow-hidden rounded-t-2xl
+    lg:m-auto lg:w-[calc(100%-4rem)] lg:max-w-[1100px] lg:rounded-xl lg:shadow-[0_24px_64px_rgba(34,48,61,0.28)]"
+    aria-label="<?php esc_attr_e('Video', 'pigment'); ?>">
+    <div class="flex justify-end p-2">
+        <button type="button" class="js-dialog-close grid place-items-center size-11 rounded-full bg-white text-anthracite border-0 cursor-pointer" aria-label="<?php esc_attr_e('Close', 'pigment'); ?>">
+            <?php echo bd_icon('close', ['size' => 16]); ?>
+        </button>
+    </div>
+    <div class="js-original-video-player relative aspect-video bg-black"></div>
+</dialog>
