@@ -7,4 +7,5 @@
 @import './styles/custom-components.css' layer(components);
 @import './styles/mega-menu.css' layer(components);
 @import './styles/mobile-menu.css' layer(components);
+@import './styles/footer.css' layer(components);
 @import './styles/custom-utilities.css' layer(utilities);

@@ -388,3 +388,88 @@ body[data-bd-design="new-original"] [data-panel-option^="home-hero__"]:not([data
   vector-effect: non-scaling-stroke;
   stroke-width: var(--bd-icon-stroke, 1.5px) !important;
 }
+
+/* Dialog animation (waste type pop-ups, mobile colour sheet).
+   .bd-dialog: bottom sheet that slides up from below and back down on close.
+   .bd-dialog--modal-lg: from 1024px a centred modal that fades and scales in instead.
+   Open and close both animate (display/overlay transition allow-discrete); the backdrop fades.
+   Browsers without these features simply open and close without animation. */
+.bd-dialog {
+  transform: translateY(100%);
+  transition:
+    transform 0.42s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.3s ease,
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+
+.bd-dialog[open] {
+  transform: none;
+}
+
+@starting-style {
+  .bd-dialog[open] {
+    transform: translateY(100%);
+  }
+}
+
+.bd-dialog::backdrop {
+  background-color: rgb(40 49 60 / 0);
+  transition:
+    background-color 0.3s ease,
+    overlay 0.42s allow-discrete,
+    display 0.42s allow-discrete;
+}
+
+.bd-dialog[open]::backdrop {
+  background-color: rgb(40 49 60 / 0.6);
+}
+
+@starting-style {
+  .bd-dialog[open]::backdrop {
+    background-color: rgb(40 49 60 / 0);
+  }
+}
+
+@media (width >= 64rem) {
+  .bd-dialog--modal-lg {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition-duration: 0.25s;
+  }
+
+  .bd-dialog--modal-lg[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .bd-dialog--modal-lg[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-dialog,
+  .bd-dialog--modal-lg {
+    transform: none;
+    transition-property: opacity, overlay, display;
+  }
+
+  .bd-dialog:not([open]) {
+    opacity: 0;
+  }
+
+  .bd-dialog[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .bd-dialog[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

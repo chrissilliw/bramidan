@@ -20,3 +20,4 @@ import './javascripts/global/focus-carousel';
 import './javascripts/global/design-panel';
 import './javascripts/global/design-switch';
 import './javascripts/global/product';
+import './javascripts/global/footer';

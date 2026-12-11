@@ -44,7 +44,7 @@ $arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="cu
 ?>
 <?php foreach ($types as $key => $type) : ?>
     <dialog id="waste-<?php echo esc_attr($key); ?>" aria-labelledby="waste-<?php echo esc_attr($key); ?>-title"
-        class="js-waste-dialog p-0 text-ink bg-white backdrop:bg-anthracite/60
+        class="js-waste-dialog bd-dialog bd-dialog--modal-lg p-0 text-ink bg-white
             m-0 mt-auto w-full max-w-none max-h-[95dvh] overflow-hidden rounded-t-2xl shadow-[0_-12px_40px_rgba(33,48,61,0.25)]
             lg:m-auto lg:w-[calc(100%-4rem)] lg:max-w-[888px] lg:max-h-[90dvh] lg:rounded-xl lg:shadow-[0_24px_64px_rgba(34,48,61,0.28)] lg:overflow-y-auto
             open:flex flex-col">

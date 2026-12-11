@@ -54,12 +54,22 @@ document.querySelectorAll('.js-product-gallery').forEach((root) => {
 // Colour: desktop swatches and the mobile sheet share one selection
 const colourButtons = [...document.querySelectorAll('.js-colour')];
 if (colourButtons.length) {
+  // Gallery images that follow the colour: .../colours/b3-ral-1007-1.webp → swap the RAL number
+  const colourImages = [...document.querySelectorAll('.js-colour-image')];
+  const imageFor = (img, ral) => img.getAttribute('src').replace(/ral-\d+-(\d)\./, `ral-${ral}-$1.`);
+
   colourButtons.forEach((button) => {
+    // Load a colour's images on hover/focus, so the switch is instant
+    const preload = () => colourImages.forEach((img) => (new Image().src = imageFor(img, button.dataset.ral)));
+    button.addEventListener('pointerenter', preload, { once: true });
+    button.addEventListener('focus', preload, { once: true });
+
     button.addEventListener('click', () => {
-      const { colour, hex } = button.dataset;
+      const { colour, hex, ral } = button.dataset;
       colourButtons.forEach((b) => b.setAttribute('aria-checked', b.dataset.colour === colour ? 'true' : 'false'));
       document.querySelectorAll('.js-colour-name').forEach((el) => (el.textContent = colour));
       document.querySelectorAll('.js-colour-dot').forEach((el) => (el.style.background = hex));
+      if (ral) colourImages.forEach((img) => (img.src = imageFor(img, ral)));
     });
   });
 

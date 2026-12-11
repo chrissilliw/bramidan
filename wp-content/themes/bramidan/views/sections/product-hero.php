@@ -6,13 +6,35 @@
  *
  * Client feedback 10/12 applied: no key-figure box, colour note kept to two lines,
  * smaller swatches, waste types as light chips that wrap (room for 11+ types).
+ *
+ * Colour: the first two gallery images follow the chosen colour, as on the live B3 page
+ * (images from Bramidan's Skypim, in build/images/product/colours/b3-ral-<number>-<1|2>.webp).
  */
+
+// Design panel: waste types box and chip style
+bd_panel_section('product-hero', __('Product hero', 'pigment'), [
+    [
+        'key' => 'wastebox',
+        'label' => __('Waste types: background', 'pigment'),
+        'default' => 'box',
+        'choices' => ['box' => __('Box with background', 'pigment'), 'plain' => __('No background or padding', 'pigment')],
+        'mode' => 'attr',
+    ],
+    [
+        'key' => 'wastechips',
+        'label' => __('Waste types: buttons', 'pigment'),
+        'default' => 'buttons',
+        'choices' => ['buttons' => __('Buttons', 'pigment'), 'links' => __('Links', 'pigment')],
+        'mode' => 'attr',
+    ],
+]);
 
 $img = get_template_directory_uri() . '/build/images/product/';
 
+// 'colour' => 1|2: the image follows the chosen colour (colours/b3-ral-<number>-<n>.webp)
 $gallery = [
-    ['file' => 'VG-B3_Image1.png', 'w' => 524, 'h' => 484, 'alt' => __('Bramidan B3 baler in Bramidan yellow, front view', 'pigment')],
-    ['file' => 'VG-B3_Image2.webp', 'w' => 1000, 'h' => 1000, 'alt' => __('Bramidan B3 baler seen from the side', 'pigment')],
+    ['file' => 'colours/b3-ral-1007-1.webp', 'colour' => 1, 'w' => 1000, 'h' => 1000, 'alt' => __('Bramidan B3 baler, front view', 'pigment')],
+    ['file' => 'colours/b3-ral-1007-2.webp', 'colour' => 2, 'w' => 1000, 'h' => 1000, 'alt' => __('Bramidan B3 baler seen from the side', 'pigment')],
     ['file' => 'VG-B3_Image3.webp', 'w' => 1000, 'h' => 1000, 'alt' => __('Close-up of the B3 control panel with auto lock', 'pigment')],
 ];
 
@@ -42,7 +64,7 @@ $brochure_url = 'https://connect.skypim.com/show?objectid=325166278&template=ORG
 $chevron = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center size-9 lg:size-10 rounded-full border border-anthracite/10 bg-white/70 backdrop-blur-sm text-anthracite cursor-pointer hover:bg-white focus-visible:outline-2 focus-visible:outline-anthracite';
 ?>
-<section class="bg-white text-ink" aria-labelledby="product-title">
+<section class="group/phero bg-white text-ink" aria-labelledby="product-title" <?php echo bd_panel_attrs('product-hero'); ?>>
     <div class="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16 pt-5">
         <nav aria-label="<?php esc_attr_e('Breadcrumb', 'pigment'); ?>">
             <ol class="m-0 p-0 list-none flex flex-wrap gap-2 text-sm text-ink-muted">
@@ -77,7 +99,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                                 <button type="button" class="block size-[88px] overflow-hidden rounded-md border border-border bg-surface cursor-pointer aria-[current=true]:border-2 aria-[current=true]:border-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-gallery-thumb"
                                     <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>
                                     aria-label="<?php echo esc_attr(sprintf(__('Show image %1$d of %2$d', 'pigment'), $i + 1, count($gallery))); ?>">
-                                    <img src="<?php echo esc_url($img . $image['file']); ?>" alt="" width="88" height="88" loading="lazy" class="size-full object-cover">
+                                    <img src="<?php echo esc_url($img . $image['file']); ?>" alt="" width="88" height="88" loading="lazy" class="size-full <?php echo empty($image['colour']) ? 'object-cover' : 'object-contain p-1 js-colour-image'; ?>" <?php echo empty($image['colour']) ? '' : 'data-colour-image="' . (int) $image['colour'] . '"'; ?>>
                                 </button>
                             </li>
                         <?php endforeach; ?>
@@ -91,7 +113,8 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                                 aria-label="<?php echo esc_attr(sprintf(__('%1$d of %2$d', 'pigment'), $i + 1, count($gallery))); ?>">
                                 <img src="<?php echo esc_url($img . $image['file']); ?>" alt="<?php echo esc_attr($image['alt']); ?>"
                                     width="<?php echo (int) $image['w']; ?>" height="<?php echo (int) $image['h']; ?>"
-                                    <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> class="size-full object-cover">
+                                    <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?>
+                                    class="size-full <?php echo empty($image['colour']) ? 'object-cover' : 'object-contain js-colour-image'; ?>" <?php echo empty($image['colour']) ? '' : 'data-colour-image="' . (int) $image['colour'] . '"'; ?>>
                             </li>
                         <?php endforeach; ?>
                     </ul>
@@ -119,7 +142,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                     <?php foreach ($colours as $i => $colour) : ?>
                         <button type="button" role="radio" aria-checked="<?php echo $i === 0 ? 'true' : 'false'; ?>"
                             class="grid place-items-center size-8 rounded-full border-2 border-transparent cursor-pointer aria-checked:border-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-colour"
-                            data-colour="<?php echo esc_attr($colour_label($colour)); ?>" data-hex="<?php echo esc_attr($colour['hex']); ?>" aria-label="<?php echo esc_attr($colour_label($colour)); ?>">
+                            data-colour="<?php echo esc_attr($colour_label($colour)); ?>" data-hex="<?php echo esc_attr($colour['hex']); ?>" data-ral="<?php echo esc_attr(preg_replace('/\D/', '', $colour['ral'])); ?>" aria-label="<?php echo esc_attr($colour_label($colour)); ?>">
                             <span class="size-[26px] rounded-full border border-anthracite/15" style="background:<?php echo esc_attr($colour['hex']); ?>"></span>
                         </button>
                     <?php endforeach; ?>
@@ -146,13 +169,15 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                 </div>
             </div>
 
-            <div class="rounded-lg lg:rounded-xl bg-surface p-5 lg:p-6">
+            <div class="rounded-lg lg:rounded-xl bg-surface p-5 lg:p-6 group-data-[opt-wastebox=plain]/phero:bg-transparent group-data-[opt-wastebox=plain]/phero:p-0 group-data-[opt-wastebox=plain]/phero:rounded-none">
                 <h2 class="m-0 mb-3 text-[15px] font-bold"><?php esc_html_e('Suitable waste types', 'pigment'); ?></h2>
-                <ul class="m-0 p-0 list-none flex flex-wrap gap-2">
+                <ul class="m-0 p-0 list-none flex flex-wrap gap-2 group-data-[opt-wastechips=links]/phero:gap-x-6 group-data-[opt-wastechips=links]/phero:gap-y-2">
                     <?php foreach ($waste_types as $type) : ?>
                         <li>
-                            <button type="button" class="inline-flex items-center gap-2 min-h-10 rounded-full bg-white px-3.5 py-2 text-sm font-semibold leading-none text-ink cursor-pointer hover:bg-anthracite hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-waste-type" data-waste="<?php echo esc_attr($type['key']); ?>">
-                                <img src="<?php echo esc_url($img . 'icons/' . $type['key'] . '.svg'); ?>" alt="" width="18" height="18" class="size-[18px] [button:hover_&]:invert">
+                            <button type="button" class="group/chip inline-flex items-center gap-2 min-h-10 rounded-full bg-white px-3.5 py-2 text-sm font-semibold leading-none text-ink cursor-pointer hover:bg-anthracite hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-waste-type
+                                group-data-[opt-wastebox=plain]/phero:border group-data-[opt-wastebox=plain]/phero:border-border
+                                group-data-[opt-wastechips=links]/phero:min-h-0 group-data-[opt-wastechips=links]/phero:rounded-none group-data-[opt-wastechips=links]/phero:border-0 group-data-[opt-wastechips=links]/phero:bg-transparent group-data-[opt-wastechips=links]/phero:px-0 group-data-[opt-wastechips=links]/phero:py-1 group-data-[opt-wastechips=links]/phero:underline group-data-[opt-wastechips=links]/phero:underline-offset-4 group-data-[opt-wastechips=links]/phero:decoration-ink/30 group-data-[opt-wastechips=links]/phero:hover:bg-transparent group-data-[opt-wastechips=links]/phero:hover:text-ink group-data-[opt-wastechips=links]/phero:hover:decoration-ink" data-waste="<?php echo esc_attr($type['key']); ?>">
+                                <img src="<?php echo esc_url($img . 'icons/' . $type['key'] . '.svg'); ?>" alt="" width="18" height="18" class="size-[18px] group-hover/chip:invert group-data-[opt-wastechips=links]/phero:group-hover/chip:invert-0">
                                 <?php echo esc_html($type['label']); ?>
                             </button>
                         </li>
@@ -163,7 +188,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
     </div>
 
     <!-- Colour sheet (mobile) -->
-    <dialog class="lg:hidden m-0 mt-auto w-full max-w-none max-h-[90dvh] rounded-t-2xl bg-white p-0 text-ink shadow-[0_-12px_40px_rgba(33,48,61,0.25)] backdrop:bg-anthracite/60 js-colour-sheet" aria-labelledby="colour-sheet-title">
+    <dialog class="lg:hidden m-0 mt-auto w-full max-w-none max-h-[90dvh] rounded-t-2xl bg-white p-0 text-ink shadow-[0_-12px_40px_rgba(33,48,61,0.25)] bd-dialog js-colour-sheet" aria-labelledby="colour-sheet-title">
         <div class="flex justify-center pt-2" aria-hidden="true"><span class="h-[5px] w-10 rounded-full bg-anthracite-25"></span></div>
         <div class="flex items-center justify-between px-5 pt-3">
             <h2 id="colour-sheet-title" class="bd-h2"><?php esc_html_e('Choose colour', 'pigment'); ?></h2>
@@ -179,7 +204,7 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                 <?php foreach ($colours as $i => $colour) : ?>
                     <button type="button" role="radio" aria-checked="<?php echo $i === 0 ? 'true' : 'false'; ?>"
                         class="group grid place-items-center size-[54px] rounded-full border-2 border-transparent cursor-pointer aria-checked:border-anthracite js-colour"
-                        data-colour="<?php echo esc_attr($colour_label($colour)); ?>" data-hex="<?php echo esc_attr($colour['hex']); ?>" aria-label="<?php echo esc_attr($colour_label($colour)); ?>">
+                        data-colour="<?php echo esc_attr($colour_label($colour)); ?>" data-hex="<?php echo esc_attr($colour['hex']); ?>" data-ral="<?php echo esc_attr(preg_replace('/\D/', '', $colour['ral'])); ?>" aria-label="<?php echo esc_attr($colour_label($colour)); ?>">
                         <span class="grid place-items-center size-[44px] rounded-full border border-anthracite/15" style="background:<?php echo esc_attr($colour['hex']); ?>">
                             <svg class="hidden group-aria-checked:block" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="<?php echo $i >= 8 ? '#28313c' : '#fff'; ?>" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
                         </span>

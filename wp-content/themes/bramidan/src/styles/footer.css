@@ -1,0 +1,315 @@
+/* Site footer (views/components/footer/site-footer.php)
+   Modelled on the current bramidan.com footer: dark blue, sitemap in columns, ISO box, social links.
+   Mobile: the sitemap groups fold out. From 768px every group is open (footer.js). */
+
+.bdf {
+  background: var(--color-anthracite);
+  color: var(--color-silver-grey);
+  font-size: 14.4px;
+  line-height: 1.5;
+}
+
+.bdf a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.bdf a:hover {
+  color: #fff;
+}
+
+.bdf a:focus-visible,
+.bdf summary:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.bdf p {
+  margin: 0;
+}
+
+.bdf__inner {
+  padding-block: 3rem 2rem;
+}
+
+.bdf__logo {
+  display: inline-block;
+}
+
+.bdf__logo img {
+  display: block;
+  width: auto;
+  height: 54px;
+}
+
+.bdf__grid {
+  display: grid;
+  margin-top: 2.25rem;
+}
+
+/* Company details */
+.bdf__company {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.bdf__company-name {
+  font-weight: 700;
+  color: #fff;
+}
+
+.bdf__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bdf__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.bdf__contact svg {
+  flex-shrink: 0;
+}
+
+.bdf__vat {
+  color: #fff;
+}
+
+/* Sitemap groups */
+.bdf-group {
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+}
+
+.bdf-group__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bdf-group__heading::-webkit-details-marker {
+  display: none;
+}
+
+.bdf-group__chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.bdf-group[open] .bdf-group__chevron {
+  transform: rotate(90deg);
+}
+
+.bdf-group__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  list-style: none;
+}
+
+.bdf__col:last-child .bdf-group:last-of-type {
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+}
+
+/* ISO certificates: white cards with rounded corners */
+.bdf__certificates {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+.bdf__certificates-text {
+  max-width: 22rem;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.bdf__certificates-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  max-width: 22rem;
+}
+
+/* Each certificate on its own white card, like the certificate cards on the product page */
+.bdf__certificates-box a {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.bdf__certificates-box a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+}
+
+.bdf__certificates-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bottom row: socials, legal links, copyright */
+.bdf__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: 1.75rem 2.25rem;
+  position: relative;
+}
+
+.bdf__bottom::before {
+  content: '';
+  position: absolute;
+  inset: 0 1.25rem auto;
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+}
+
+.bdf__socials,
+.bdf__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bdf__socials {
+  gap: 1rem;
+}
+
+.bdf__socials a {
+  display: flex;
+  color: #fff;
+}
+
+.bdf__socials a:hover {
+  color: var(--color-yellow);
+}
+
+.bdf__legal {
+  gap: 0.5rem 1.75rem;
+}
+
+.bdf__legal,
+.bdf__copyright {
+  font-size: 13px;
+}
+
+@media (width >= 48rem) {
+  .bdf__inner {
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .bdf__grid {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 1.4fr);
+    gap: 2rem;
+  }
+
+  .bdf__company {
+    padding-bottom: 0;
+  }
+
+  .bdf__col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .bdf-group,
+  .bdf__col:last-child .bdf-group:last-of-type {
+    border: 0;
+  }
+
+  .bdf-group__heading {
+    padding: 0 0 0.25rem;
+    font-size: 14.4px;
+    font-weight: 600;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .bdf-group__chevron {
+    display: none;
+  }
+
+  .bdf-group__links {
+    gap: 0.1rem;
+    padding: 0;
+  }
+
+  .bdf__certificates {
+    padding-top: 0.75rem;
+  }
+
+  .bdf__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .bdf__legal {
+    font-size: 12px;
+  }
+
+  .bdf__copyright {
+    justify-self: end;
+    font-size: 12px;
+  }
+}
+
+/* Tablet: too narrow for five columns, so company on its own row */
+@media (width >= 48rem) and (width < 64rem) {
+  .bdf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+
+  .bdf__company {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Small desktop: company on its own row, the four sitemap columns below */
+@media (width >= 64rem) and (width < 80rem) {
+  .bdf__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 1.4fr);
+    row-gap: 2.25rem;
+  }
+
+  .bdf__company {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 64rem) {
+  .bdf__bottom::before {
+    inset-inline: 4rem;
+  }
+}
