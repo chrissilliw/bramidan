@@ -27,6 +27,13 @@ bd_panel_section('product-hero', __('Product hero', 'pigment'), [
         'choices' => ['buttons' => __('Buttons', 'pigment'), 'links' => __('Links', 'pigment')],
         'mode' => 'attr',
     ],
+    [
+        'key' => 'wastecount',
+        'label' => __('Waste types: how many', 'pigment'),
+        'default' => 'b3',
+        'choices' => ['b3' => __('Three (B3)', 'pigment'), 'all' => __('Nine (long list)', 'pigment')],
+        'mode' => 'attr',
+    ],
 ]);
 
 $img = get_template_directory_uri() . '/build/images/product/';
@@ -52,11 +59,26 @@ $colours = [
     ['ral' => 'RAL 9003', 'name' => __('Signal white', 'pigment'), 'hex' => '#ecece7'],
 ];
 
+// The first three open a pop-up (product-waste-types.php). 'extra' types show only with
+// Design panel → Waste types: how many → Nine, to test a long list; no pop-up or own icon yet.
 $waste_types = [
     ['key' => 'cardboard', 'label' => __('Cardboard', 'pigment')],
     ['key' => 'plastic-foil', 'label' => __('Plastic foil', 'pigment')],
     ['key' => 'paper', 'label' => __('Paper', 'pigment')],
+    ['key' => 'pet-bottles', 'label' => __('PET bottles', 'pigment'), 'extra' => true],
+    ['key' => 'alu-cans', 'label' => __('Alu cans', 'pigment'), 'extra' => true],
+    ['key' => 'hard-plastic', 'label' => __('Hard plastic', 'pigment'), 'extra' => true],
+    ['key' => 'textile', 'label' => __('Textile', 'pigment'), 'extra' => true],
+    ['key' => 'eps', 'label' => __('EPS', 'pigment'), 'extra' => true],
+    ['key' => 'tin-cans', 'label' => __('Tin cans', 'pigment'), 'extra' => true],
 ];
+
+// Chip look shared by the buttons (with pop-up) and the plain chips (extra types)
+$chip = 'inline-flex items-center gap-2 min-h-10 rounded-full bg-white px-3.5 py-2 text-sm font-semibold leading-none text-ink
+    group-data-[opt-wastebox=plain]/phero:border group-data-[opt-wastebox=plain]/phero:border-border
+    group-data-[opt-wastechips=links]/phero:min-h-0 group-data-[opt-wastechips=links]/phero:rounded-none group-data-[opt-wastechips=links]/phero:border-0 group-data-[opt-wastechips=links]/phero:bg-transparent group-data-[opt-wastechips=links]/phero:px-0 group-data-[opt-wastechips=links]/phero:py-1';
+$chip_button = 'group/chip cursor-pointer hover:bg-anthracite hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-waste-type
+    group-data-[opt-wastechips=links]/phero:underline group-data-[opt-wastechips=links]/phero:underline-offset-4 group-data-[opt-wastechips=links]/phero:decoration-ink/30 group-data-[opt-wastechips=links]/phero:hover:bg-transparent group-data-[opt-wastechips=links]/phero:hover:text-ink group-data-[opt-wastechips=links]/phero:hover:decoration-ink';
 
 $colour_label = static fn($c) => $c['ral'] . ' ' . $c['name'];
 $colour_note = __('Bramidan yellow at no extra cost. Other colours can be ordered at an additional cost.', 'pigment');
@@ -173,14 +195,22 @@ $arrow_btn = 'absolute top-1/2 -translate-y-1/2 z-10 grid place-items-center siz
                 <h2 class="m-0 mb-3 text-[15px] font-bold"><?php esc_html_e('Suitable waste types', 'pigment'); ?></h2>
                 <ul class="m-0 p-0 list-none flex flex-wrap gap-2 group-data-[opt-wastechips=links]/phero:gap-x-6 group-data-[opt-wastechips=links]/phero:gap-y-2">
                     <?php foreach ($waste_types as $type) : ?>
-                        <li>
-                            <button type="button" class="group/chip inline-flex items-center gap-2 min-h-10 rounded-full bg-white px-3.5 py-2 text-sm font-semibold leading-none text-ink cursor-pointer hover:bg-anthracite hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-anthracite js-waste-type
-                                group-data-[opt-wastebox=plain]/phero:border group-data-[opt-wastebox=plain]/phero:border-border
-                                group-data-[opt-wastechips=links]/phero:min-h-0 group-data-[opt-wastechips=links]/phero:rounded-none group-data-[opt-wastechips=links]/phero:border-0 group-data-[opt-wastechips=links]/phero:bg-transparent group-data-[opt-wastechips=links]/phero:px-0 group-data-[opt-wastechips=links]/phero:py-1 group-data-[opt-wastechips=links]/phero:underline group-data-[opt-wastechips=links]/phero:underline-offset-4 group-data-[opt-wastechips=links]/phero:decoration-ink/30 group-data-[opt-wastechips=links]/phero:hover:bg-transparent group-data-[opt-wastechips=links]/phero:hover:text-ink group-data-[opt-wastechips=links]/phero:hover:decoration-ink" data-waste="<?php echo esc_attr($type['key']); ?>">
-                                <img src="<?php echo esc_url($img . 'icons/' . $type['key'] . '.svg'); ?>" alt="" width="18" height="18" class="size-[18px] group-hover/chip:invert group-data-[opt-wastechips=links]/phero:group-hover/chip:invert-0">
-                                <?php echo esc_html($type['label']); ?>
-                            </button>
-                        </li>
+                        <?php $icon = $img . 'icons/' . (empty($type['extra']) ? $type['key'] : 'waste-type') . '.svg'; ?>
+                        <?php if (empty($type['extra'])) : ?>
+                            <li>
+                                <button type="button" class="<?php echo esc_attr($chip . ' ' . $chip_button); ?>" data-waste="<?php echo esc_attr($type['key']); ?>">
+                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px] group-hover/chip:invert group-data-[opt-wastechips=links]/phero:group-hover/chip:invert-0">
+                                    <?php echo esc_html($type['label']); ?>
+                                </button>
+                            </li>
+                        <?php else : ?>
+                            <li class="hidden group-data-[opt-wastecount=all]/phero:list-item">
+                                <span class="<?php echo esc_attr($chip); ?>">
+                                    <img src="<?php echo esc_url($icon); ?>" alt="" width="18" height="18" class="size-[18px]">
+                                    <?php echo esc_html($type['label']); ?>
+                                </span>
+                            </li>
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 </ul>
             </div>

@@ -22,12 +22,17 @@ $sources = [
     'original' => add_query_arg(['bd-original' => 1, 'v' => 2], home_url('/')),
     'new-original' => add_query_arg(['bd-original' => 'new', 'v' => 1], home_url('/')),
 ];
+// Hidden while the design is presented to the client (Dec 2026): the Experimental tab is left out and the
+// page opens on Light Refresh. Set to true to bring the tab back.
+$show_experimental = false;
 $tab = 'js-design-switch-tab relative h-8 px-4 rounded-md border-0 text-sm font-bold cursor-pointer transition-colors bg-transparent text-white/75 hover:text-white aria-selected:bg-white aria-selected:text-anthracite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
 ?>
 <div class="bd-design-switch js-design-switch fixed inset-x-0 top-0 z-[10001] h-11 bg-[#1d242d] text-white flex items-center justify-center gap-4 px-4 shadow-[0_1px_0_rgba(255,255,255,.08)]">
     <span class="hidden sm:inline text-xs uppercase tracking-[.08em] text-white/60"><?php esc_html_e('Start page design', 'pigment'); ?></span>
     <div class="flex gap-1 p-1 rounded-lg bg-white/10" role="tablist" aria-label="<?php esc_attr_e('Start page design', 'pigment'); ?>">
-        <button type="button" role="tab" id="bd-tab-experimental" class="<?php echo $tab; ?>" data-design="experimental" aria-selected="true" aria-controls="page-wrapper"><?php esc_html_e('Experimental', 'pigment'); ?></button>
+        <?php if ($show_experimental) : ?>
+            <button type="button" role="tab" id="bd-tab-experimental" class="<?php echo $tab; ?>" data-design="experimental" aria-selected="true" aria-controls="page-wrapper"><?php esc_html_e('Experimental', 'pigment'); ?></button>
+        <?php endif; ?>
         <button type="button" role="tab" id="bd-tab-new-original" class="<?php echo $tab; ?>" data-design="new-original" data-src="<?php echo esc_url($sources['new-original']); ?>" aria-selected="false" aria-controls="bd-original-frame" tabindex="-1"><?php esc_html_e('Light Refresh', 'pigment'); ?></button>
         <button type="button" role="tab" id="bd-tab-original" class="<?php echo $tab; ?>" data-design="original" data-src="<?php echo esc_url($sources['original']); ?>" aria-selected="false" aria-controls="bd-original-frame" tabindex="-1"><?php esc_html_e('Original', 'pigment'); ?></button>
     </div>

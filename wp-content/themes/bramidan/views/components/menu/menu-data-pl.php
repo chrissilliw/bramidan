@@ -18,6 +18,7 @@ return [
                 ['Belownice poziome', 'Belowanie ciągłe dużych ilości'], // bramidan.pl (title)
                 ['Belownice kartonu', 'Najczęstsza frakcja, posortowana dla Ciebie'], // bramidan.pl (title)
                 ['Używana belownica', 'Odnowione maszyny'], // bramidan.pl (title)
+                ['Materiały eksploatacyjne', 'Drut i taśma do belowania'], // title: bramidan.pl; description: our translation
             ]],
             ['heading' => 'Prasokontenery', 'links' => [ // bramidan.pl
                 ['Prasokontenery mobilne', 'Szczelne, do odpadów mokrych i suchych'],

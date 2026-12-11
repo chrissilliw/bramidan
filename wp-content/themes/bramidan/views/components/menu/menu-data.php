@@ -25,6 +25,7 @@ return [
                 ['Horizontal balers', 'High-volume, continuous baling'],
                 ['Cardboard balers', 'The most common fraction, sorted for you'],
                 ['Used balers', 'Refurbished machines'],
+                ['Consumables', 'Baling wire and strapping'], // client feedback 10/12
             ]],
             ['heading' => 'Compactors', 'links' => [
                 ['Mobile compactors', 'Liquid-tight, for wet and dry waste'],

@@ -57,5 +57,6 @@ if (switcher && window.self !== window.top) {
       start = null;
     }
   }
-  select(start || 'experimental');
+  // Unknown or hidden designs (e.g. Experimental while its tab is left out) fall back to the first tab
+  select(start || tabs[0].dataset.design);
 }
